@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crosshair Cursor — Cursor Effect in CSS &amp; JS | Motion Bench</title>
+  <meta name="description" content="Full-width guide lines lock to the pointer with a live x, y readout that flips sides near the edges. Copy-paste HTML, CSS and JavaScript, no dependencies.">
+  <link rel="canonical" href="https://motion-bench.vercel.app/cursor/crosshair">
+  <meta name="theme-color" content="#0d0d0f">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Motion Bench">
+  <meta property="og:title" content="Crosshair Cursor — Cursor Effect">
+  <meta property="og:description" content="Full-width guide lines lock to the pointer with a live x, y readout that flips sides near the edges.">
+  <meta property="og:url" content="https://motion-bench.vercel.app/cursor/crosshair">
+  <meta property="og:image" content="https://motion-bench.vercel.app/og/cursor-crosshair.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Crosshair Cursor — Cursor Effect">
+  <meta name="twitter:description" content="Full-width guide lines lock to the pointer with a live x, y readout that flips sides near the edges.">
+  <meta name="twitter:image" content="https://motion-bench.vercel.app/og/cursor-crosshair.png">
+  <script type="application/ld+json" id="ld-schema">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://motion-bench.vercel.app/cursor/crosshair#article","headline":"Crosshair Cursor — Cursor effect in HTML, CSS and JavaScript","description":"Full-width guide lines lock to the pointer with a live x, y readout that flips sides near the edges.","url":"https://motion-bench.vercel.app/cursor/crosshair","mainEntityOfPage":"https://motion-bench.vercel.app/cursor/crosshair","about":{"@id":"https://motion-bench.vercel.app/cursor/crosshair"},"dateModified":"2026-11-26","inLanguage":"en","proficiencyLevel":"Beginner","dependencies":"None — plain HTML, CSS and JavaScript","isPartOf":{"@id":"https://motion-bench.vercel.app/#website"},"author":{"@type":"Person","@id":"https://anishkapse.com/#person","name":"Anish Kapse","url":"https://anishkapse.com/"}},{"@type":"SoftwareSourceCode","@id":"https://motion-bench.vercel.app/cursor/crosshair","url":"https://motion-bench.vercel.app/cursor/crosshair","name":"Crosshair Cursor — Cursor effect","description":"Full-width guide lines lock to the pointer with a live x, y readout that flips sides near the edges.","dateModified":"2026-11-26","programmingLanguage":["HTML","CSS","JavaScript"],"codeSampleType":"full","runtimePlatform":"Web browser","license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/theonlyanish/Motion-Bench","isPartOf":{"@id":"https://motion-bench.vercel.app/cursor"},"author":{"@type":"Person","@id":"https://anishkapse.com/#person","name":"Anish Kapse","url":"https://anishkapse.com/"},"keywords":"crosshair, cursor"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Motion Bench","item":"https://motion-bench.vercel.app/"},{"@type":"ListItem","position":2,"name":"Cursor & Pointer Effects","item":"https://motion-bench.vercel.app/cursor"},{"@type":"ListItem","position":3,"name":"Crosshair Cursor","item":"https://motion-bench.vercel.app/cursor/crosshair"}]}]}</script>
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/home.css">
+  <link rel="stylesheet" href="/nav-tooltips.css">
+  <link rel="stylesheet" href="/transitions.css">
+  <link rel="stylesheet" href="/effect.css">
+</head>
+<body class="is-loaded fx-page" data-cat="cursor">
+  <div class="transition-overlay"></div>
+
+  <nav class="nav-bar" aria-label="Site navigation">
+      <a href="/" class="nav-btn" aria-label="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+      </a>
+      <a href="/typography" class="nav-btn" aria-label="Typography">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 7V4h16v3M9 20h6M12 4v16"/>
+        </svg>
+      </a>
+      <a href="/scroll" class="nav-btn" aria-label="Scroll Animations">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+      </a>
+      <a href="/gallery" class="nav-btn" aria-label="Gallery Effects">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+      </a>
+      <a href="/cursor" class="nav-btn" aria-label="Cursor Effects">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/>
+          <path d="M13 13l6 6"/>
+        </svg>
+      </a>
+      <a href="/layout" class="nav-btn" aria-label="Layout Animations">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+          <line x1="3" y1="9" x2="21" y2="9"/>
+          <line x1="9" y1="21" x2="9" y2="9"/>
+        </svg>
+      </a>
+    </nav>
+
+  <main class="fx-single wrap">
+    <nav class="fx-crumbs" aria-label="Breadcrumb">
+      <a href="/">Motion Bench</a><span aria-hidden="true">/</span><a href="/cursor">Cursor &amp; Pointer Effects</a><span aria-hidden="true">/</span><span aria-current="page">Crosshair Cursor</span>
+    </nav>
+
+    <header class="fx-head">
+      <p class="fx-eyebrow">Cursor · 30 of 32</p>
+      <h1>Crosshair Cursor</h1>
+      <p class="fx-lede">Full-width guide lines lock to the pointer with a live x, y readout that flips sides near the edges.</p>
+      <p class="fx-meta">HTML · CSS · JavaScript · No dependencies · MIT</p>
+    </header>
+
+    <section class="fx-demo" aria-label="Live demo">
+      <iframe class="fx-frame" title="Crosshair Cursor live demo" loading="lazy" sandbox="allow-scripts" srcdoc="<!DOCTYPE html><html><head><meta charset=&quot;utf-8&quot;><link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;><link href=&quot;https://fonts.googleapis.com/css2?family=Geist:wght@300..700&amp;family=Roboto+Flex:opsz,slnt,wdth,wght@8..144,-10..0,25..151,100..1000&amp;display=swap&quot; rel=&quot;stylesheet&quot;><style>:root{--bg-dark:#0d0d0f;--bg-panel:#16161a;--border-subtle:rgba(255,255,255,.08);--border-strong:rgba(255,255,255,.15);--text-primary:#f3f3f5;--text-secondary:#b5b5bd;--text-muted:#7c7c86;--accent:#7c5cff;--cat:#a897e6;--radius:12px;--dur:.7s;--ease-out:cubic-bezier(.16,1,.3,1)}*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{background:#0d0d0f;color:#f3f3f5;font-family:Geist,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:2rem;gap:1rem;overflow-x:hidden}img{max-width:100%}</style><style>.cross-area {
+  position: relative;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #12121a;
+  overflow: hidden;
+  font-family: sans-serif;
+  cursor: crosshair;
+}
+
+.cross-area h2 { color: #333; }
+
+.cross-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: rgba(124, 92, 255, 0.7);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.cross-x { width: 100%; height: 1px; }
+.cross-y { width: 1px; height: 100%; }
+
+.cross-readout {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(124, 92, 255, 0.18);
+  color: #b9a8ff;
+  font: 11px/1.4 ui-monospace, Menlo, Consolas, monospace;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.cross-area.is-on .cross-line,
+.cross-area.is-on .cross-readout { opacity: 1; }</style></head><body><div class=&quot;cross-area&quot; id=&quot;crossArea&quot;>
+  <h2>Crosshair</h2>
+  <div class=&quot;cross-line cross-x&quot; id=&quot;crossX&quot;></div>
+  <div class=&quot;cross-line cross-y&quot; id=&quot;crossY&quot;></div>
+  <span class=&quot;cross-readout&quot; id=&quot;crossReadout&quot;></span>
+</div><script>var area = document.getElementById('crossArea');
+var lineX = document.getElementById('crossX');
+var lineY = document.getElementById('crossY');
+var readout = document.getElementById('crossReadout');
+
+area.addEventListener('mousemove', function (e) {
+  var r = area.getBoundingClientRect();
+  var x = e.clientX - r.left;
+  var y = e.clientY - r.top;
+  area.classList.add('is-on');
+
+  lineX.style.transform = 'translateY(' + y + 'px)';
+  lineY.style.transform = 'translateX(' + x + 'px)';
+
+  readout.textContent = Math.round(x) + ', ' + Math.round(y);
+  // Keep the label inside the area by flipping it to the other side near an edge
+  var lx = x > r.width - 80 ? x - readout.offsetWidth - 10 : x + 10;
+  var ly = y > r.height - 34 ? y - readout.offsetHeight - 10 : y + 10;
+  readout.style.transform = 'translate(' + lx + 'px, ' + ly + 'px)';
+});
+area.addEventListener('mouseleave', function () { area.classList.remove('is-on'); });</script></body></html>"></iframe>
+    </section>
+
+    <div class="fx-codes">
+      <section class="fx-code" aria-labelledby="code-html">
+        <div class="fx-code-bar"><h3 id="code-html">HTML</h3><button type="button" class="fx-copy" data-copy="html">Copy</button></div>
+        <pre><code class="language-html">&lt;div class=&quot;cross-area&quot; id=&quot;crossArea&quot;&gt;
+  &lt;h2&gt;Crosshair&lt;/h2&gt;
+  &lt;div class=&quot;cross-line cross-x&quot; id=&quot;crossX&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;cross-line cross-y&quot; id=&quot;crossY&quot;&gt;&lt;/div&gt;
+  &lt;span class=&quot;cross-readout&quot; id=&quot;crossReadout&quot;&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+      </section>
+      <section class="fx-code" aria-labelledby="code-css">
+        <div class="fx-code-bar"><h3 id="code-css">CSS</h3><button type="button" class="fx-copy" data-copy="css">Copy</button></div>
+        <pre><code class="language-css">.cross-area {
+  position: relative;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #12121a;
+  overflow: hidden;
+  font-family: sans-serif;
+  cursor: crosshair;
+}
+
+.cross-area h2 { color: #333; }
+
+.cross-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: rgba(124, 92, 255, 0.7);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.cross-x { width: 100%; height: 1px; }
+.cross-y { width: 1px; height: 100%; }
+
+.cross-readout {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(124, 92, 255, 0.18);
+  color: #b9a8ff;
+  font: 11px/1.4 ui-monospace, Menlo, Consolas, monospace;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.cross-area.is-on .cross-line,
+.cross-area.is-on .cross-readout { opacity: 1; }</code></pre>
+      </section>
+      <section class="fx-code" aria-labelledby="code-js">
+        <div class="fx-code-bar"><h3 id="code-js">JavaScript</h3><button type="button" class="fx-copy" data-copy="js">Copy</button></div>
+        <pre><code class="language-js">var area = document.getElementById('crossArea');
+var lineX = document.getElementById('crossX');
+var lineY = document.getElementById('crossY');
+var readout = document.getElementById('crossReadout');
+
+area.addEventListener('mousemove', function (e) {
+  var r = area.getBoundingClientRect();
+  var x = e.clientX - r.left;
+  var y = e.clientY - r.top;
+  area.classList.add('is-on');
+
+  lineX.style.transform = 'translateY(' + y + 'px)';
+  lineY.style.transform = 'translateX(' + x + 'px)';
+
+  readout.textContent = Math.round(x) + ', ' + Math.round(y);
+  // Keep the label inside the area by flipping it to the other side near an edge
+  var lx = x &gt; r.width - 80 ? x - readout.offsetWidth - 10 : x + 10;
+  var ly = y &gt; r.height - 34 ? y - readout.offsetHeight - 10 : y + 10;
+  readout.style.transform = 'translate(' + lx + 'px, ' + ly + 'px)';
+});
+area.addEventListener('mouseleave', function () { area.classList.remove('is-on'); });</code></pre>
+      </section>
+    </div>
+
+    <section class="fx-related" aria-labelledby="related-h">
+      <h2 id="related-h">More cursor effects</h2>
+      <ul>
+        <li><a href="/cursor/compass-field"><span class="fx-rel-name">Compass Field</span><span class="fx-rel-desc">A grid of needles that all swing to point at the cursor, lengthening and brightening as it gets close, like iron filings near a magnet.</span></a></li>
+        <li><a href="/cursor/comet-trail"><span class="fx-rel-name">Comet Trail</span><span class="fx-rel-desc">A glowing tapered tail that chases the pointer, white-hot at the head and fading to violet, drawn with additive blending on canvas.</span></a></li>
+        <li><a href="/cursor/magnetic"><span class="fx-rel-name">Magnetic Button</span><span class="fx-rel-desc">Cursor snaps to button center</span></a></li>
+        <li><a href="/cursor/blend"><span class="fx-rel-name">Blend Mode</span><span class="fx-rel-desc">Cursor inverts background colors</span></a></li>
+      </ul>
+      <a class="fx-all" href="/cursor#crosshair">Browse all 32 cursor &amp; pointer effects <span aria-hidden="true">&rarr;</span></a>
+    </section>
+  </main>
+
+  <footer class="home-footer">
+    <div class="wrap">
+      <p>Pure HTML · CSS · JavaScript — every effect includes copyable standalone code</p>
+      <p class="home-credit">Motion Bench by <a href="https://anishkapse.com/" target="_blank" rel="noopener noreferrer">Anish Kapse</a> · <a href="https://buymeacoffee.com/anishkapse" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></p>
+    </div>
+  </footer>
+
+  <script src="/a11y.js"></script>
+  <script src="/transitions.js"></script>
+  <script src="/effect.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

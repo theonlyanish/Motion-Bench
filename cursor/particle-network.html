@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Particle Network — Cursor Effect in CSS &amp; JS | Motion Bench</title>
+  <meta name="description" content="A drifting field of particles that link to their neighbours, scatter from the cursor and multiply on click. One canvas, no libraries. Copy-paste HTML, CSS and JavaScript, no dependencies.">
+  <link rel="canonical" href="https://motion-bench.vercel.app/cursor/particle-network">
+  <meta name="theme-color" content="#0d0d0f">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Motion Bench">
+  <meta property="og:title" content="Particle Network — Cursor Effect">
+  <meta property="og:description" content="A drifting field of particles that link to their neighbours, scatter from the cursor and multiply on click. One canvas, no libraries.">
+  <meta property="og:url" content="https://motion-bench.vercel.app/cursor/particle-network">
+  <meta property="og:image" content="https://motion-bench.vercel.app/og/cursor-particle-network.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Particle Network — Cursor Effect">
+  <meta name="twitter:description" content="A drifting field of particles that link to their neighbours, scatter from the cursor and multiply on click. One canvas, no libraries.">
+  <meta name="twitter:image" content="https://motion-bench.vercel.app/og/cursor-particle-network.png">
+  <script type="application/ld+json" id="ld-schema">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://motion-bench.vercel.app/cursor/particle-network#article","headline":"Particle Network — Cursor effect in HTML, CSS and JavaScript","description":"A drifting field of particles that link to their neighbours, scatter from the cursor and multiply on click. One canvas, no libraries.","url":"https://motion-bench.vercel.app/cursor/particle-network","mainEntityOfPage":"https://motion-bench.vercel.app/cursor/particle-network","about":{"@id":"https://motion-bench.vercel.app/cursor/particle-network"},"dateModified":"2026-11-26","inLanguage":"en","proficiencyLevel":"Beginner","dependencies":"None — plain HTML, CSS and JavaScript","isPartOf":{"@id":"https://motion-bench.vercel.app/#website"},"author":{"@type":"Person","@id":"https://anishkapse.com/#person","name":"Anish Kapse","url":"https://anishkapse.com/"}},{"@type":"SoftwareSourceCode","@id":"https://motion-bench.vercel.app/cursor/particle-network","url":"https://motion-bench.vercel.app/cursor/particle-network","name":"Particle Network — Cursor effect","description":"A drifting field of particles that link to their neighbours, scatter from the cursor and multiply on click. One canvas, no libraries.","dateModified":"2026-11-26","programmingLanguage":["HTML","CSS","JavaScript"],"codeSampleType":"full","runtimePlatform":"Web browser","license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/theonlyanish/Motion-Bench","isPartOf":{"@id":"https://motion-bench.vercel.app/cursor"},"author":{"@type":"Person","@id":"https://anishkapse.com/#person","name":"Anish Kapse","url":"https://anishkapse.com/"},"keywords":"particle, network, cursor"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Motion Bench","item":"https://motion-bench.vercel.app/"},{"@type":"ListItem","position":2,"name":"Cursor & Pointer Effects","item":"https://motion-bench.vercel.app/cursor"},{"@type":"ListItem","position":3,"name":"Particle Network","item":"https://motion-bench.vercel.app/cursor/particle-network"}]}]}</script>
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/home.css">
+  <link rel="stylesheet" href="/nav-tooltips.css">
+  <link rel="stylesheet" href="/transitions.css">
+  <link rel="stylesheet" href="/effect.css">
+</head>
+<body class="is-loaded fx-page" data-cat="cursor">
+  <div class="transition-overlay"></div>
+
+  <nav class="nav-bar" aria-label="Site navigation">
+      <a href="/" class="nav-btn" aria-label="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+      </a>
+      <a href="/typography" class="nav-btn" aria-label="Typography">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 7V4h16v3M9 20h6M12 4v16"/>
+        </svg>
+      </a>
+      <a href="/scroll" class="nav-btn" aria-label="Scroll Animations">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+      </a>
+      <a href="/gallery" class="nav-btn" aria-label="Gallery Effects">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+      </a>
+      <a href="/cursor" class="nav-btn" aria-label="Cursor Effects">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/>
+          <path d="M13 13l6 6"/>
+        </svg>
+      </a>
+      <a href="/layout" class="nav-btn" aria-label="Layout Animations">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+          <line x1="3" y1="9" x2="21" y2="9"/>
+          <line x1="9" y1="21" x2="9" y2="9"/>
+        </svg>
+      </a>
+    </nav>
+
+  <main class="fx-single wrap">
+    <nav class="fx-crumbs" aria-label="Breadcrumb">
+      <a href="/">Motion Bench</a><span aria-hidden="true">/</span><a href="/cursor">Cursor &amp; Pointer Effects</a><span aria-hidden="true">/</span><span aria-current="page">Particle Network</span>
+    </nav>
+
+    <header class="fx-head">
+      <p class="fx-eyebrow">Cursor · 23 of 32</p>
+      <h1>Particle Network</h1>
+      <p class="fx-lede">A drifting field of particles that link to their neighbours, scatter from the cursor and multiply on click. One canvas, no libraries.</p>
+      <p class="fx-meta">HTML · CSS · JavaScript · No dependencies · MIT</p>
+    </header>
+
+    <section class="fx-demo" aria-label="Live demo">
+      <iframe class="fx-frame" title="Particle Network live demo" loading="lazy" sandbox="allow-scripts" srcdoc="<!DOCTYPE html><html><head><meta charset=&quot;utf-8&quot;><link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;><link href=&quot;https://fonts.googleapis.com/css2?family=Geist:wght@300..700&amp;family=Roboto+Flex:opsz,slnt,wdth,wght@8..144,-10..0,25..151,100..1000&amp;display=swap&quot; rel=&quot;stylesheet&quot;><style>:root{--bg-dark:#0d0d0f;--bg-panel:#16161a;--border-subtle:rgba(255,255,255,.08);--border-strong:rgba(255,255,255,.15);--text-primary:#f3f3f5;--text-secondary:#b5b5bd;--text-muted:#7c7c86;--accent:#7c5cff;--cat:#a897e6;--radius:12px;--dur:.7s;--ease-out:cubic-bezier(.16,1,.3,1)}*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{background:#0d0d0f;color:#f3f3f5;font-family:Geist,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:2rem;gap:1rem;overflow-x:hidden}img{max-width:100%}</style><style>.net-area {
+  position: relative;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #12121a;
+  overflow: hidden;
+  font-family: sans-serif;
+}
+
+.net-area h2 { color: #333; }
+
+.net-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }</style></head><body><div class=&quot;net-area&quot; id=&quot;netArea&quot;>
+  <h2>Network</h2>
+  <canvas class=&quot;net-canvas&quot; id=&quot;netCanvas&quot;></canvas>
+</div><script>var area = document.getElementById('netArea');
+var canvas = document.getElementById('netCanvas');
+var ctx = canvas.getContext('2d');
+var LINK = 90;   // px — draw a line between particles closer than this
+var REPEL = 80;  // px — cursor push radius
+var MAX = 90;    // particle cap (clicks add more)
+var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+var pts = [];
+var mouse = null;
+
+function resize() {
+  canvas.width = area.clientWidth;
+  canvas.height = area.clientHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+function add(x, y) {
+  if (pts.length >= MAX) pts.shift();
+  pts.push({ x: x, y: y, vx: (Math.random() - 0.5) * 0.7, vy: (Math.random() - 0.5) * 0.7 });
+}
+
+// Scale the count with the area so the density looks the same at any size
+var count = Math.min(70, Math.round(canvas.width * canvas.height / 1500));
+for (var i = 0; i < count; i++) add(Math.random() * canvas.width, Math.random() * canvas.height);
+
+area.addEventListener('mousemove', function (e) {
+  var r = area.getBoundingClientRect();
+  mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
+});
+area.addEventListener('mouseleave', function () { mouse = null; });
+area.addEventListener('click', function (e) {
+  var r = area.getBoundingClientRect();
+  for (var n = 0; n < 4; n++) {
+    add(e.clientX - r.left + (Math.random() - 0.5) * 30, e.clientY - r.top + (Math.random() - 0.5) * 30);
+  }
+});
+
+function tick() {
+  var w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+
+  for (var i = 0; i < pts.length; i++) {
+    var p = pts[i];
+    if (!still) { p.x += p.vx; p.y += p.vy; }
+    if (mouse) {
+      var dx = p.x - mouse.x, dy = p.y - mouse.y;
+      var d = Math.sqrt(dx * dx + dy * dy);
+      if (d < REPEL &amp;&amp; d > 0.01) {
+        var push = (REPEL - d) * 0.08;
+        p.x += dx / d * push;
+        p.y += dy / d * push;
+      }
+    }
+    // Wrap around the edges
+    if (p.x < 0) p.x += w; else if (p.x > w) p.x -= w;
+    if (p.y < 0) p.y += h; else if (p.y > h) p.y -= h;
+  }
+
+  // Links: closer pairs get a stronger line
+  for (var a = 0; a < pts.length; a++) {
+    for (var b = a + 1; b < pts.length; b++) {
+      var lx = pts[a].x - pts[b].x, ly = pts[a].y - pts[b].y;
+      var dist = Math.sqrt(lx * lx + ly * ly);
+      if (dist < LINK) {
+        ctx.strokeStyle = 'rgba(124, 92, 255, ' + ((1 - dist / LINK) * 0.6).toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.moveTo(pts[a].x, pts[a].y);
+        ctx.lineTo(pts[b].x, pts[b].y);
+        ctx.stroke();
+      }
+    }
+  }
+
+  ctx.fillStyle = '#b9a8ff';
+  for (var k = 0; k < pts.length; k++) {
+    ctx.beginPath();
+    ctx.arc(pts[k].x, pts[k].y, 1.8, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);</script></body></html>"></iframe>
+    </section>
+
+    <div class="fx-codes">
+      <section class="fx-code" aria-labelledby="code-html">
+        <div class="fx-code-bar"><h3 id="code-html">HTML</h3><button type="button" class="fx-copy" data-copy="html">Copy</button></div>
+        <pre><code class="language-html">&lt;div class=&quot;net-area&quot; id=&quot;netArea&quot;&gt;
+  &lt;h2&gt;Network&lt;/h2&gt;
+  &lt;canvas class=&quot;net-canvas&quot; id=&quot;netCanvas&quot;&gt;&lt;/canvas&gt;
+&lt;/div&gt;</code></pre>
+      </section>
+      <section class="fx-code" aria-labelledby="code-css">
+        <div class="fx-code-bar"><h3 id="code-css">CSS</h3><button type="button" class="fx-copy" data-copy="css">Copy</button></div>
+        <pre><code class="language-css">.net-area {
+  position: relative;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #12121a;
+  overflow: hidden;
+  font-family: sans-serif;
+}
+
+.net-area h2 { color: #333; }
+
+.net-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }</code></pre>
+      </section>
+      <section class="fx-code" aria-labelledby="code-js">
+        <div class="fx-code-bar"><h3 id="code-js">JavaScript</h3><button type="button" class="fx-copy" data-copy="js">Copy</button></div>
+        <pre><code class="language-js">var area = document.getElementById('netArea');
+var canvas = document.getElementById('netCanvas');
+var ctx = canvas.getContext('2d');
+var LINK = 90;   // px — draw a line between particles closer than this
+var REPEL = 80;  // px — cursor push radius
+var MAX = 90;    // particle cap (clicks add more)
+var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+var pts = [];
+var mouse = null;
+
+function resize() {
+  canvas.width = area.clientWidth;
+  canvas.height = area.clientHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+function add(x, y) {
+  if (pts.length &gt;= MAX) pts.shift();
+  pts.push({ x: x, y: y, vx: (Math.random() - 0.5) * 0.7, vy: (Math.random() - 0.5) * 0.7 });
+}
+
+// Scale the count with the area so the density looks the same at any size
+var count = Math.min(70, Math.round(canvas.width * canvas.height / 1500));
+for (var i = 0; i &lt; count; i++) add(Math.random() * canvas.width, Math.random() * canvas.height);
+
+area.addEventListener('mousemove', function (e) {
+  var r = area.getBoundingClientRect();
+  mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
+});
+area.addEventListener('mouseleave', function () { mouse = null; });
+area.addEventListener('click', function (e) {
+  var r = area.getBoundingClientRect();
+  for (var n = 0; n &lt; 4; n++) {
+    add(e.clientX - r.left + (Math.random() - 0.5) * 30, e.clientY - r.top + (Math.random() - 0.5) * 30);
+  }
+});
+
+function tick() {
+  var w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+
+  for (var i = 0; i &lt; pts.length; i++) {
+    var p = pts[i];
+    if (!still) { p.x += p.vx; p.y += p.vy; }
+    if (mouse) {
+      var dx = p.x - mouse.x, dy = p.y - mouse.y;
+      var d = Math.sqrt(dx * dx + dy * dy);
+      if (d &lt; REPEL &amp;&amp; d &gt; 0.01) {
+        var push = (REPEL - d) * 0.08;
+        p.x += dx / d * push;
+        p.y += dy / d * push;
+      }
+    }
+    // Wrap around the edges
+    if (p.x &lt; 0) p.x += w; else if (p.x &gt; w) p.x -= w;
+    if (p.y &lt; 0) p.y += h; else if (p.y &gt; h) p.y -= h;
+  }
+
+  // Links: closer pairs get a stronger line
+  for (var a = 0; a &lt; pts.length; a++) {
+    for (var b = a + 1; b &lt; pts.length; b++) {
+      var lx = pts[a].x - pts[b].x, ly = pts[a].y - pts[b].y;
+      var dist = Math.sqrt(lx * lx + ly * ly);
+      if (dist &lt; LINK) {
+        ctx.strokeStyle = 'rgba(124, 92, 255, ' + ((1 - dist / LINK) * 0.6).toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.moveTo(pts[a].x, pts[a].y);
+        ctx.lineTo(pts[b].x, pts[b].y);
+        ctx.stroke();
+      }
+    }
+  }
+
+  ctx.fillStyle = '#b9a8ff';
+  for (var k = 0; k &lt; pts.length; k++) {
+    ctx.beginPath();
+    ctx.arc(pts[k].x, pts[k].y, 1.8, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);</code></pre>
+      </section>
+    </div>
+
+    <section class="fx-related" aria-labelledby="related-h">
+      <h2 id="related-h">More cursor effects</h2>
+      <ul>
+        <li><a href="/cursor/gooey-cursor"><span class="fx-rel-name">Gooey Blob Cursor</span><span class="fx-rel-desc">A chain of blobs follows the pointer and fuses through an SVG goo filter, so the cursor stretches like liquid when you move fast.</span></a></li>
+        <li><a href="/cursor/pixel-trail"><span class="fx-rel-name">Pixel Grid Trail</span><span class="fx-rel-desc">Grid cells light up under the pointer and fade out, leaving a blocky pixel trail. Built with a CSS grid and the Web Animations API.</span></a></li>
+        <li><a href="/cursor/ink-trail"><span class="fx-rel-name">Ink Trail</span><span class="fx-rel-desc">A brush stroke follows the pointer on canvas, then thins and dries out over a second, like ink soaking into paper.</span></a></li>
+        <li><a href="/cursor/label-cursor"><span class="fx-rel-name">Contextual Label Cursor</span><span class="fx-rel-desc">The cursor grows into a labelled badge such as View, Drag or Play when it enters an element, driven by a data attribute.</span></a></li>
+      </ul>
+      <a class="fx-all" href="/cursor#particleNetwork">Browse all 32 cursor &amp; pointer effects <span aria-hidden="true">&rarr;</span></a>
+    </section>
+  </main>
+
+  <footer class="home-footer">
+    <div class="wrap">
+      <p>Pure HTML · CSS · JavaScript — every effect includes copyable standalone code</p>
+      <p class="home-credit">Motion Bench by <a href="https://anishkapse.com/" target="_blank" rel="noopener noreferrer">Anish Kapse</a> · <a href="https://buymeacoffee.com/anishkapse" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></p>
+    </div>
+  </footer>
+
+  <script src="/a11y.js"></script>
+  <script src="/transitions.js"></script>
+  <script src="/effect.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

@@ -1545,6 +1545,125 @@ window.EFFECTS_INDEX = [
     ]
   },
   {
+    "id": "particleNetwork",
+    "name": "Particle Network",
+    "cat": "cursor",
+    "page": "/cursor",
+    "desc": "A drifting field of particles that link to their neighbours, scatter from the cursor and multiply on click. One canvas, no libraries.",
+    "tags": [
+      "particle",
+      "network",
+      "cursor"
+    ]
+  },
+  {
+    "id": "gooeyCursor",
+    "name": "Gooey Blob Cursor",
+    "cat": "cursor",
+    "page": "/cursor",
+    "desc": "A chain of blobs follows the pointer and fuses through an SVG goo filter, so the cursor stretches like liquid when you move fast.",
+    "tags": [
+      "gooey",
+      "blob",
+      "cursor"
+    ]
+  },
+  {
+    "id": "pixelTrail",
+    "name": "Pixel Grid Trail",
+    "cat": "cursor",
+    "page": "/cursor",
+    "desc": "Grid cells light up under the pointer and fade out, leaving a blocky pixel trail. Built with a CSS grid and the Web Animations API.",
+    "tags": [
+      "pixel",
+      "grid",
+      "trail",
+      "cursor"
+    ]
+  },
+  {
+    "id": "inkTrail",
+    "name": "Ink Trail",
+    "cat": "cursor",
+    "page": "/cursor",
+    "desc": "A brush stroke follows the pointer on canvas, then thins and dries out over a second, like ink soaking into paper.",
+    "tags": [
+      "ink",
+      "trail",
+      "cursor"
+    ]
+  },
+  {
+    "id": "labelCursor",
+    "name": "Contextual Label Cursor",
+    "cat": "cursor",
+    "page": "/cursor",
+    "desc": "The cursor grows into a labelled badge such as View, Drag or Play when it enters an element, driven by a data attribute.",
+    "tags": [
+      "contextual",
+      "label",
+      "cursor"
+    ]
+  },
+  {
+    "id": "jellyCursor",
+    "name": "Jelly Cursor",
+    "cat": "cursor",
+    "page": "/cursor",
+    "desc": "A soft ring that trails the pointer and stretches in the direction of travel, squashing back to a circle when you stop.",
+    "tags": [
+      "jelly",
+      "cursor"
+    ]
+  },
+  {
+    "id": "eyesFollow",
+    "name": "Eyes Follow",
+    "cat": "cursor",
+    "page": "/cursor",
+    "desc": "A pair of eyes whose pupils track the pointer anywhere on the page, clamped inside the eye so they never escape.",
+    "tags": [
+      "eyes",
+      "follow",
+      "cursor"
+    ]
+  },
+  {
+    "id": "crosshair",
+    "name": "Crosshair Cursor",
+    "cat": "cursor",
+    "page": "/cursor",
+    "desc": "Full-width guide lines lock to the pointer with a live x, y readout that flips sides near the edges.",
+    "tags": [
+      "crosshair",
+      "cursor"
+    ]
+  },
+  {
+    "id": "compassField",
+    "name": "Compass Field",
+    "cat": "cursor",
+    "page": "/cursor",
+    "desc": "A grid of needles that all swing to point at the cursor, lengthening and brightening as it gets close, like iron filings near a magnet.",
+    "tags": [
+      "compass",
+      "field",
+      "cursor"
+    ]
+  },
+  {
+    "id": "cometTrail",
+    "name": "Comet Trail",
+    "cat": "cursor",
+    "page": "/cursor",
+    "desc": "A glowing tapered tail that chases the pointer, white-hot at the head and fading to violet, drawn with additive blending on canvas.",
+    "tags": [
+      "comet",
+      "trail",
+      "cursor"
+    ]
+  },
+  {
     "id": "modal",
     "name": "Modal Scale",
     "cat": "layout",

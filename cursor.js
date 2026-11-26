@@ -764,4 +764,488 @@
     requestAnimationFrame(tickRope);
   }
 
+  // 23. Particle Network — same code as its copy-paste snippet
+  (function () {
+    if (!document.getElementById('netArea')) return;
+    var area = document.getElementById('netArea');
+    var canvas = document.getElementById('netCanvas');
+    var ctx = canvas.getContext('2d');
+    var LINK = 90;   // px — draw a line between particles closer than this
+    var REPEL = 80;  // px — cursor push radius
+    var MAX = 90;    // particle cap (clicks add more)
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var pts = [];
+    var mouse = null;
+
+    function resize() {
+      canvas.width = area.clientWidth;
+      canvas.height = area.clientHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function add(x, y) {
+      if (pts.length >= MAX) pts.shift();
+      pts.push({ x: x, y: y, vx: (Math.random() - 0.5) * 0.7, vy: (Math.random() - 0.5) * 0.7 });
+    }
+
+    // Scale the count with the area so the density looks the same at any size
+    var count = Math.min(70, Math.round(canvas.width * canvas.height / 1500));
+    for (var i = 0; i < count; i++) add(Math.random() * canvas.width, Math.random() * canvas.height);
+
+    area.addEventListener('mousemove', function (e) {
+      var r = area.getBoundingClientRect();
+      mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
+    });
+    area.addEventListener('mouseleave', function () { mouse = null; });
+    area.addEventListener('click', function (e) {
+      var r = area.getBoundingClientRect();
+      for (var n = 0; n < 4; n++) {
+        add(e.clientX - r.left + (Math.random() - 0.5) * 30, e.clientY - r.top + (Math.random() - 0.5) * 30);
+      }
+    });
+
+    function tick() {
+      var w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        if (!still) { p.x += p.vx; p.y += p.vy; }
+        if (mouse) {
+          var dx = p.x - mouse.x, dy = p.y - mouse.y;
+          var d = Math.sqrt(dx * dx + dy * dy);
+          if (d < REPEL && d > 0.01) {
+            var push = (REPEL - d) * 0.08;
+            p.x += dx / d * push;
+            p.y += dy / d * push;
+          }
+        }
+        // Wrap around the edges
+        if (p.x < 0) p.x += w; else if (p.x > w) p.x -= w;
+        if (p.y < 0) p.y += h; else if (p.y > h) p.y -= h;
+      }
+
+      // Links: closer pairs get a stronger line
+      for (var a = 0; a < pts.length; a++) {
+        for (var b = a + 1; b < pts.length; b++) {
+          var lx = pts[a].x - pts[b].x, ly = pts[a].y - pts[b].y;
+          var dist = Math.sqrt(lx * lx + ly * ly);
+          if (dist < LINK) {
+            ctx.strokeStyle = 'rgba(124, 92, 255, ' + ((1 - dist / LINK) * 0.6).toFixed(3) + ')';
+            ctx.beginPath();
+            ctx.moveTo(pts[a].x, pts[a].y);
+            ctx.lineTo(pts[b].x, pts[b].y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      ctx.fillStyle = '#b9a8ff';
+      for (var k = 0; k < pts.length; k++) {
+        ctx.beginPath();
+        ctx.arc(pts[k].x, pts[k].y, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+
+  // 24. Gooey Blob Cursor — same code as its copy-paste snippet
+  (function () {
+    if (!document.getElementById('gooArea')) return;
+    var area = document.getElementById('gooArea');
+    var layer = document.getElementById('gooLayer');
+    var blobs = layer.querySelectorAll('.goo-blob');
+    var SIZES = [46, 36, 28, 20, 14]; // px, head to tail
+    var TAU = 55;                     // ms of lag per link in the chain
+
+    // A bare url(#id) breaks when the page has a <base> tag (CodePen previews, some
+    // extensions), so point at the filter with the page's own absolute URL.
+    var base = location.href.split('#')[0];
+    if (/^https?:/.test(base)) layer.style.filter = 'url("' + base + '#gooCursorFilter")';
+
+    var pts = [];
+    for (var i = 0; i < blobs.length; i++) {
+      pts.push({ x: -100, y: -100 });
+      blobs[i].style.width = blobs[i].style.height = SIZES[i] + 'px';
+      blobs[i].style.margin = (-SIZES[i] / 2) + 'px 0 0 ' + (-SIZES[i] / 2) + 'px';
+    }
+
+    var mx = -100, my = -100, inside = false;
+    area.addEventListener('mousemove', function (e) {
+      var r = area.getBoundingClientRect();
+      mx = e.clientX - r.left;
+      my = e.clientY - r.top;
+      if (!inside) {
+        pts.forEach(function (p) { p.x = mx; p.y = my; });
+        inside = true;
+      }
+    });
+    area.addEventListener('mouseleave', function () { inside = false; });
+
+    var last = 0;
+    function tick(now) {
+      var dt = last ? Math.min(now - last, 64) : 16.7;
+      last = now;
+      var a = 1 - Math.exp(-dt / TAU);
+
+      pts[0].x = mx;
+      pts[0].y = my;
+      for (var i = 1; i < pts.length; i++) {
+        pts[i].x += (pts[i - 1].x - pts[i].x) * a;
+        pts[i].y += (pts[i - 1].y - pts[i].y) * a;
+      }
+      // Move with left/top, not transform: transformed children get their own
+      // compositor layer and the parent's SVG filter can skip them.
+      for (var k = 0; k < blobs.length; k++) {
+        blobs[k].style.left = pts[k].x.toFixed(1) + 'px';
+        blobs[k].style.top = pts[k].y.toFixed(1) + 'px';
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+
+  // 25. Pixel Grid Trail — same code as its copy-paste snippet
+  (function () {
+    if (!document.getElementById('pixelArea')) return;
+    var area = document.getElementById('pixelArea');
+    var grid = document.getElementById('pixelGrid');
+    var CELL = 22; // px
+    var cols = 0, rows = 0, cells = [];
+
+    function build() {
+      cols = Math.ceil(area.clientWidth / CELL);
+      rows = Math.ceil(area.clientHeight / CELL);
+      grid.style.gridTemplateColumns = 'repeat(' + cols + ', ' + CELL + 'px)';
+      grid.style.gridAutoRows = CELL + 'px';
+      grid.innerHTML = '';
+      cells = [];
+      for (var i = 0; i < cols * rows; i++) {
+        var c = document.createElement('span');
+        grid.appendChild(c);
+        cells.push(c);
+      }
+    }
+    build();
+    window.addEventListener('resize', build);
+
+    function light(cell, strength) {
+      if (!cell) return;
+      cell.animate(
+        [{ backgroundColor: 'rgba(124, 92, 255, ' + strength + ')' }, { backgroundColor: 'rgba(124, 92, 255, 0)' }],
+        { duration: 700, easing: 'ease-out' }
+      );
+    }
+
+    var lastIdx = -1;
+    area.addEventListener('mousemove', function (e) {
+      var r = area.getBoundingClientRect();
+      var cx = Math.floor((e.clientX - r.left) / CELL);
+      var cy = Math.floor((e.clientY - r.top) / CELL);
+      if (cx < 0 || cy < 0 || cx >= cols || cy >= rows) return;
+      var idx = cy * cols + cx;
+      if (idx === lastIdx) return;
+      lastIdx = idx;
+
+      light(cells[idx], 1);
+      // Neighbours glow dimmer, which softens the stair-stepping
+      if (cx > 0) light(cells[idx - 1], 0.3);
+      if (cx < cols - 1) light(cells[idx + 1], 0.3);
+      if (cy > 0) light(cells[idx - cols], 0.3);
+      if (cy < rows - 1) light(cells[idx + cols], 0.3);
+    });
+    area.addEventListener('mouseleave', function () { lastIdx = -1; });
+  })();
+
+  // 26. Ink Trail — same code as its copy-paste snippet
+  (function () {
+    if (!document.getElementById('inkArea')) return;
+    var area = document.getElementById('inkArea');
+    var canvas = document.getElementById('inkCanvas');
+    var ctx = canvas.getContext('2d');
+    var LIFE = 900; // ms a stroke stays visible
+    var WIDTH = 9;  // px at its freshest
+
+    var pts = [];
+    var inside = false;
+
+    function resize() {
+      canvas.width = area.clientWidth;
+      canvas.height = area.clientHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    area.addEventListener('mousemove', function (e) {
+      var r = area.getBoundingClientRect();
+      // The first point after entering starts a new stroke instead of joining the old one
+      pts.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now(), start: !inside });
+      inside = true;
+    });
+    area.addEventListener('mouseleave', function () { inside = false; });
+
+    function tick(now) {
+      while (pts.length && now - pts[0].t > LIFE) pts.shift();
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.lineCap = 'round';
+      for (var i = 1; i < pts.length; i++) {
+        if (pts[i].start) continue;
+        var life = 1 - (now - pts[i].t) / LIFE; // 1 = fresh, 0 = dry
+        if (life <= 0) continue;
+        ctx.strokeStyle = 'rgba(185, 168, 255, ' + life.toFixed(3) + ')';
+        ctx.lineWidth = Math.max(0.5, WIDTH * life);
+        ctx.beginPath();
+        ctx.moveTo(pts[i - 1].x, pts[i - 1].y);
+        ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.stroke();
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+
+  // 27. Contextual Label Cursor — same code as its copy-paste snippet
+  (function () {
+    if (!document.getElementById('labelArea')) return;
+    var area = document.getElementById('labelArea');
+    var cursor = document.getElementById('labelCursor');
+    var text = cursor.querySelector('span');
+    var x = 0, y = 0, mx = 0, my = 0, inside = false;
+
+    area.addEventListener('mousemove', function (e) {
+      var r = area.getBoundingClientRect();
+      mx = e.clientX - r.left;
+      my = e.clientY - r.top;
+      if (!inside) { x = mx; y = my; inside = true; cursor.classList.add('is-on'); }
+    });
+    area.addEventListener('mouseleave', function () {
+      inside = false;
+      cursor.classList.remove('is-on');
+    });
+
+    // Any element with data-label turns the dot into a labelled badge
+    var targets = area.querySelectorAll('[data-label]');
+    for (var i = 0; i < targets.length; i++) {
+      targets[i].addEventListener('mouseenter', function () {
+        text.textContent = this.getAttribute('data-label');
+        cursor.classList.add('has-label');
+      });
+      targets[i].addEventListener('mouseleave', function () {
+        cursor.classList.remove('has-label');
+      });
+    }
+
+    var last = 0;
+    function tick(now) {
+      var dt = last ? Math.min(now - last, 64) : 16.7;
+      last = now;
+      var a = 1 - Math.exp(-dt / 60);
+      x += (mx - x) * a;
+      y += (my - y) * a;
+      cursor.style.transform = 'translate(' + x.toFixed(1) + 'px, ' + y.toFixed(1) + 'px)';
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+
+  // 28. Jelly Cursor — same code as its copy-paste snippet
+  (function () {
+    if (!document.getElementById('jellyArea')) return;
+    var area = document.getElementById('jellyArea');
+    var el = document.getElementById('jellyCursor');
+    var x = 0, y = 0, mx = 0, my = 0, inside = false;
+    var angle = 0, stretch = 0;
+
+    area.addEventListener('mousemove', function (e) {
+      var r = area.getBoundingClientRect();
+      mx = e.clientX - r.left;
+      my = e.clientY - r.top;
+      if (!inside) { x = mx; y = my; inside = true; }
+    });
+    area.addEventListener('mouseleave', function () { inside = false; });
+
+    var last = 0;
+    function tick(now) {
+      var dt = last ? Math.min(now - last, 64) : 16.7;
+      last = now;
+      var a = 1 - Math.exp(-dt / 90);
+
+      var px = x, py = y;
+      x += (mx - x) * a;
+      y += (my - y) * a;
+
+      // Speed in px per 60fps frame, so the stretch is the same on any display
+      var vx = (x - px) * (16.7 / dt), vy = (y - py) * (16.7 / dt);
+      var speed = Math.sqrt(vx * vx + vy * vy);
+      if (speed > 0.2) angle = Math.atan2(vy, vx);
+
+      // Stretch along the direction of travel, squash across it
+      var target = Math.min(speed * 0.045, 0.7);
+      stretch += (target - stretch) * 0.25;
+
+      el.style.transform =
+        'translate(' + x.toFixed(1) + 'px, ' + y.toFixed(1) + 'px) ' +
+        'rotate(' + angle.toFixed(3) + 'rad) ' +
+        'scale(' + (1 + stretch).toFixed(3) + ', ' + (1 - stretch * 0.55).toFixed(3) + ')';
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+
+  // 29. Eyes Follow — same code as its copy-paste snippet
+  (function () {
+    if (!document.getElementById('eyesArea')) return;
+    var pupils = document.querySelectorAll('#eyesArea .pupil');
+    var REACH = 16; // px the pupil can travel from the centre
+
+    // Listen on the document so the eyes follow the pointer everywhere
+    document.addEventListener('mousemove', function (e) {
+      for (var i = 0; i < pupils.length; i++) {
+        var eye = pupils[i].parentNode.getBoundingClientRect();
+        var dx = e.clientX - (eye.left + eye.width / 2);
+        var dy = e.clientY - (eye.top + eye.height / 2);
+        var d = Math.sqrt(dx * dx + dy * dy) || 1;
+        // Ease in near the eye, clamp at REACH further away
+        var r = Math.min(REACH, d * 0.15);
+        pupils[i].style.transform =
+          'translate(' + (dx / d * r).toFixed(1) + 'px, ' + (dy / d * r).toFixed(1) + 'px)';
+      }
+    });
+  })();
+
+  // 30. Crosshair Cursor — same code as its copy-paste snippet
+  (function () {
+    if (!document.getElementById('crossArea')) return;
+    var area = document.getElementById('crossArea');
+    var lineX = document.getElementById('crossX');
+    var lineY = document.getElementById('crossY');
+    var readout = document.getElementById('crossReadout');
+
+    area.addEventListener('mousemove', function (e) {
+      var r = area.getBoundingClientRect();
+      var x = e.clientX - r.left;
+      var y = e.clientY - r.top;
+      area.classList.add('is-on');
+
+      lineX.style.transform = 'translateY(' + y + 'px)';
+      lineY.style.transform = 'translateX(' + x + 'px)';
+
+      readout.textContent = Math.round(x) + ', ' + Math.round(y);
+      // Keep the label inside the area by flipping it to the other side near an edge
+      var lx = x > r.width - 80 ? x - readout.offsetWidth - 10 : x + 10;
+      var ly = y > r.height - 34 ? y - readout.offsetHeight - 10 : y + 10;
+      readout.style.transform = 'translate(' + lx + 'px, ' + ly + 'px)';
+    });
+    area.addEventListener('mouseleave', function () { area.classList.remove('is-on'); });
+  })();
+
+  // 31. Compass Field — same code as its copy-paste snippet
+  (function () {
+    if (!document.getElementById('compassArea')) return;
+    var area = document.getElementById('compassArea');
+    var grid = document.getElementById('compassGrid');
+    var SPACING = 28; // px between needles
+    var NEAR = 160;   // px — needles inside this radius grow and brighten
+    var needles = [];
+
+    function build() {
+      var w = area.clientWidth, h = area.clientHeight;
+      var cols = Math.max(1, Math.floor(w / SPACING));
+      var rows = Math.max(1, Math.floor(h / SPACING));
+      grid.style.gridTemplateColumns = 'repeat(' + cols + ', 1fr)';
+      grid.style.gridTemplateRows = 'repeat(' + rows + ', 1fr)';
+      grid.innerHTML = '';
+      needles = [];
+      for (var r = 0; r < rows; r++) {
+        for (var c = 0; c < cols; c++) {
+          var el = document.createElement('span');
+          el.className = 'compass-needle';
+          grid.appendChild(el);
+          // Cell centres are known from the grid maths, so no layout reads are needed later
+          needles.push({ el: el, x: (c + 0.5) * w / cols, y: (r + 0.5) * h / rows });
+        }
+      }
+    }
+    build();
+    window.addEventListener('resize', build);
+
+    area.addEventListener('mousemove', function (e) {
+      var rect = area.getBoundingClientRect();
+      var mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      for (var i = 0; i < needles.length; i++) {
+        var n = needles[i];
+        var dx = mx - n.x, dy = my - n.y;
+        var near = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / NEAR);
+        n.el.style.transform =
+          'rotate(' + Math.atan2(dy, dx).toFixed(2) + 'rad) scaleX(' + (1 + near * 0.8).toFixed(2) + ')';
+        n.el.style.opacity = (0.35 + near * 0.65).toFixed(2);
+      }
+    });
+  })();
+
+  // 32. Comet Trail — same code as its copy-paste snippet
+  (function () {
+    if (!document.getElementById('cometArea')) return;
+    var area = document.getElementById('cometArea');
+    var canvas = document.getElementById('cometCanvas');
+    var ctx = canvas.getContext('2d');
+    var LENGTH = 26; // points kept in the tail
+    var HEAD = 8;    // px radius at the head
+
+    var trail = [];
+    var hx = 0, hy = 0, mx = 0, my = 0, inside = false;
+
+    function resize() {
+      canvas.width = area.clientWidth;
+      canvas.height = area.clientHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    area.addEventListener('mousemove', function (e) {
+      var r = area.getBoundingClientRect();
+      mx = e.clientX - r.left;
+      my = e.clientY - r.top;
+      if (!inside) { hx = mx; hy = my; trail = []; inside = true; }
+    });
+    area.addEventListener('mouseleave', function () { inside = false; });
+
+    var last = 0;
+    function tick(now) {
+      var dt = last ? Math.min(now - last, 64) : 16.7;
+      last = now;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (inside) {
+        var a = 1 - Math.exp(-dt / 45);
+        hx += (mx - hx) * a;
+        hy += (my - hy) * a;
+        trail.push({ x: hx, y: hy });
+        if (trail.length > LENGTH) trail.shift();
+      } else if (trail.length) {
+        trail.shift(); // pointer left: let the tail drain away
+      }
+
+      // Additive blending makes overlapping circles glow brighter toward the head
+      ctx.globalCompositeOperation = 'lighter';
+      for (var i = 0; i < trail.length; i++) {
+        var t = (i + 1) / trail.length; // 0 = tail tip, 1 = head
+        var heat = t * t * t;           // only the last few points turn white
+        ctx.fillStyle = 'rgba(' +
+          Math.round(124 + 131 * heat) + ', ' + Math.round(92 + 163 * heat) + ', 255, ' + (t * 0.55).toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.arc(trail[i].x, trail[i].y, 1 + t * HEAD, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+
 })();
