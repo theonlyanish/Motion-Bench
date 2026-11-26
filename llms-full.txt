@@ -1,6 +1,6 @@
 # Motion Bench
 
-> A searchable library of 145 copy-paste web animation effects across typography, scroll, gallery, cursor and layout. Every effect is plain HTML, CSS and JavaScript with no dependencies, no build step and no framework, and ships with its own standalone, copyable code. MIT licensed.
+> A searchable library of 148 copy-paste web animation effects across typography, scroll, gallery, cursor and layout. Every effect is plain HTML, CSS and JavaScript with no dependencies, no build step and no framework, and ships with its own standalone, copyable code. MIT licensed.
 
 Each effect has a live demo, a short plain-language description of what it does and how it works, and the complete HTML, CSS and JavaScript needed to reproduce it. Effects are self-contained: copy the three code blocks into any page and they run.
 
@@ -12,7 +12,7 @@ Author: Anish Kapse (https://anishkapse.com/)
 
 - [Typography Effects](https://motion-bench.vercel.app/typography): 33 effects. Text and letter animations: variable fonts, wave and scramble, magnetic letters, glitch, gooey, neon, marquee.
 - [Scroll Animations](https://motion-bench.vercel.app/scroll): 34 effects. Scroll-triggered and scroll-scrubbed motion: reveals, parallax, pinning, counters, typewriter, letter scrub.
-- [Gallery Effects](https://motion-bench.vercel.app/gallery): 33 effects. Image and gallery hover effects: tilt, masks, zoom, slice and curtain reveals, duotone, halftone, glitch.
+- [Gallery Effects](https://motion-bench.vercel.app/gallery): 36 effects. Image and gallery hover effects: tilt, masks, zoom, slice and curtain reveals, duotone, halftone, glitch.
 - [Cursor & Pointer Effects](https://motion-bench.vercel.app/cursor): 22 effects. Custom cursors and pointer-driven effects: magnetic buttons, trails, rope, sparks, spotlight, blend modes.
 - [Reveal & Layout Patterns](https://motion-bench.vercel.app/layout): 23 effects. UI motion patterns: modals, accordions, tabs, carousels, toasts, toggles, skeletons, confetti.
 
@@ -93,10 +93,20 @@ Category page: https://motion-bench.vercel.app/scroll
 - [Text Fill Scrub](https://motion-bench.vercel.app/scroll/text-fill-scrub): Text fills with colour in step with your scroll position rather than on a timer. Scroll progress drives background-size on a clipped gradient.
 - [Zoom Through](https://motion-bench.vercel.app/scroll/zoom-through): The headline scales up toward you as you scroll past, as if you are moving through it. Scroll progress maps to a scale and opacity, applied each frame.
 
-## Gallery Effects (33)
+## Gallery Effects (36)
 
 Category page: https://motion-bench.vercel.app/gallery
 
+- [Expandable Image Accordion](https://motion-bench.vercel.app/gallery/image-accordion): Hover any panel to expand it while sibling images compress — pure CSS flex
+- [Shared-Element Image Lightbox](https://motion-bench.vercel.app/gallery/shared-lightbox): Click any thumbnail to morph it smoothly into a lightbox using FLIP geometry
+- [Floating Image on Text Hover](https://motion-bench.vercel.app/gallery/hover-image-list): Editorial index list with a cursor-tracked floating preview and velocity tilt
+- [Inertia Drag Gallery Strip](https://motion-bench.vercel.app/gallery/inertia-drag-strip): Drag horizontally with momentum physics and velocity-driven card skew — no GSAP
+- [Stacked Photo Card Deck](https://motion-bench.vercel.app/gallery/photo-card-stack): Click or flick the top photo to cycle through a spring-layered card deck
+- [Specular Glare 3D Card](https://motion-bench.vercel.app/gallery/specular-card): Pointer-tracked 3D tilt paired with dynamic specular light sheen and rim glow
+- [Image Zoom Magnifier Loupe](https://motion-bench.vercel.app/gallery/image-magnifier): Circular optical magnifying glass that tracks the cursor at 2.5× zoom
+- [Progressive Blur Glass Caption](https://motion-bench.vercel.app/gallery/progressive-blur-caption): iOS-style frosted glass caption that dissolves smoothly into the photo — pure CSS
+- [CSS Scroll-Driven Image Reveal](https://motion-bench.vercel.app/gallery/scroll-view-reveal): Native CSS animation-timeline: view() clip &amp; scale reveal — zero JavaScript
+- [macOS Liquid Glass Card](https://motion-bench.vercel.app/gallery/liquid-glass): Refractive frosted glass with specular rim highlights that tracks your pointer
 - [Zoom Hover](https://motion-bench.vercel.app/gallery/zoom-hover): Simple scale on hover
 - [Grayscale → Color](https://motion-bench.vercel.app/gallery/gray-color): Fade in color on interaction
 - [Curtain Reveal](https://motion-bench.vercel.app/gallery/curtain-reveal): Overlay slides away
@@ -111,18 +121,11 @@ Category page: https://motion-bench.vercel.app/gallery
 - [Ink Spread](https://motion-bench.vercel.app/gallery/ink-spread): SVG path morph reveal
 - [Perspective Rotate](https://motion-bench.vercel.app/gallery/perspective-rotate): Rotates in 3D space on hover
 - [Border Draw](https://motion-bench.vercel.app/gallery/border-draw): Line traces inside edge
-- [Duotone Gradient](https://motion-bench.vercel.app/gallery/duotone): Mix-blend-mode overlay
-- [Center Reveal](https://motion-bench.vercel.app/gallery/center-reveal): Circular mask expands
 - [Pixelate](https://motion-bench.vercel.app/gallery/pixelate): Steps down resolution (CSS filter)
-- [Slide Behind](https://motion-bench.vercel.app/gallery/slide-behind): Image slides to reveal text behind
-- [Flash Overlay](https://motion-bench.vercel.app/gallery/flash-overlay): Bright flash transition
 - [Pan on Hover](https://motion-bench.vercel.app/gallery/pan-hover): Large image pans within frame
 - [Turbulence Distort](https://motion-bench.vercel.app/gallery/turbulence): SVG Turbulence filter on hover
-- [Fold Reveal](https://motion-bench.vercel.app/gallery/fold-reveal): Unfolds from top like paper
 - [Circular Swap](https://motion-bench.vercel.app/gallery/circle-swap): Clip-path circle expands new image
 - [Directional Overlay](https://motion-bench.vercel.app/gallery/dir-overlay): Overlay follows mouse entry direction
-- [Block Glitch](https://motion-bench.vercel.app/gallery/block-glitch): Mosaic reveal/glitch effect
-- [Halftone Pattern](https://motion-bench.vercel.app/gallery/halftone): Dot pattern overlay on hover
 - [Expanding Card](https://motion-bench.vercel.app/gallery/expand-card): Content expands and pushes image
 - [Mirror Split](https://motion-bench.vercel.app/gallery/mirror-split): Splits and slides apart
 - [Video Hover](https://motion-bench.vercel.app/gallery/video-hover): Plays video on hover (replaces image)

@@ -45,8 +45,14 @@ function gitDate(file) {
 // schema, markup tidy-ups) so the sitemap doesn't claim 150 pages changed today.
 const REHASH = process.argv.includes('--rehash');
 
+const seen = {}; // URLs built this run; anything else in the cache is a removed page
+
 function lastmod(url, content, file) {
   // Hash the body only: head changes (og tags, schema) aren't content changes.
+  // Normalise line endings first: git may check files out as CRLF on Windows, and
+  // the same content must hash the same on every machine or a fresh clone would
+  // stamp every page with today's date.
+  content = content.replace(/\r\n/g, '\n');
   const bodyAt = content.indexOf('<body');
   const hash = crypto.createHash('sha1').update(bodyAt === -1 ? content : content.slice(bodyAt)).digest('hex');
   const prev = dates[url];
@@ -55,6 +61,7 @@ function lastmod(url, content, file) {
   else if (prev) date = TODAY;                                  // changed
   else date = gitDate(file) || TODAY;                           // first sighting
   dates[url] = { hash: hash, date: date };
+  seen[url] = true;
   return date;
 }
 
@@ -299,7 +306,7 @@ const sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http:
 fs.writeFileSync(path.join(root, 'sitemap.xml'), sitemap);
 
 const sorted = {};
-Object.keys(dates).sort().forEach(function (k) { sorted[k] = dates[k]; });
+Object.keys(dates).filter(function (k) { return seen[k]; }).sort().forEach(function (k) { sorted[k] = dates[k]; });
 fs.writeFileSync(DATES_FILE, JSON.stringify(sorted, null, 2) + '\n');
 
 console.log('Wrote ' + count + ' effect pages and sitemap.xml with ' + (urls.length + 6) + ' URLs');

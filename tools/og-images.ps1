@@ -53,6 +53,7 @@ $ink2  = Hex '#b5b5bd'
 $muted = Hex '#7c7c86'
 
 $count = 0
+$rendered = @{}
 $perCat = @{}
 foreach ($e in $effects) {
   $cat = $e.cat
@@ -101,9 +102,14 @@ foreach ($e in $effects) {
 
   $file = Join-Path $outDir ("{0}-{1}.png" -f $cat, (Slugify $e.id))
   $bmp.Save($file, [System.Drawing.Imaging.ImageFormat]::Png)
+  $rendered[(Split-Path $file -Leaf)] = $true
 
   $fEye.Dispose(); $fName.Dispose(); $fFoot.Dispose(); $g.Dispose(); $bmp.Dispose()
   $count++
 }
 
-Write-Host "Rendered $count social images into og/"
+# Remove cards for effects that no longer exist.
+$removed = 0
+Get-ChildItem $outDir -Filter *.png | Where-Object { -not $rendered.ContainsKey($_.Name) } | ForEach-Object { Remove-Item $_.FullName; $removed++ }
+
+Write-Host "Rendered $count social images into og/ (removed $removed stale)"
