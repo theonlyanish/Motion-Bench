@@ -1,4 +1,13 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/gallery/duotone", "destination": "/gallery", "permanent": true },
+    { "source": "/gallery/center-reveal", "destination": "/gallery", "permanent": true },
+    { "source": "/gallery/slide-behind", "destination": "/gallery", "permanent": true },
+    { "source": "/gallery/flash-overlay", "destination": "/gallery", "permanent": true },
+    { "source": "/gallery/fold-reveal", "destination": "/gallery", "permanent": true },
+    { "source": "/gallery/block-glitch", "destination": "/gallery", "permanent": true },
+    { "source": "/gallery/halftone", "destination": "/gallery", "permanent": true }
+  ]
 }

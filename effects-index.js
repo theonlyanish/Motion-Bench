@@ -821,6 +821,149 @@ window.EFFECTS_INDEX = [
     ]
   },
   {
+    "id": "imageAccordion",
+    "name": "Expandable Image Accordion",
+    "cat": "gallery",
+    "page": "/gallery",
+    "desc": "Hover any panel to expand it while sibling images compress — pure CSS flex",
+    "tags": [
+      "expandable",
+      "image",
+      "accordion",
+      "gallery"
+    ]
+  },
+  {
+    "id": "sharedLightbox",
+    "name": "Shared-Element Image Lightbox",
+    "cat": "gallery",
+    "page": "/gallery",
+    "desc": "Click any thumbnail to morph it smoothly into a lightbox using FLIP geometry",
+    "tags": [
+      "shared",
+      "element",
+      "image",
+      "lightbox",
+      "gallery"
+    ]
+  },
+  {
+    "id": "hoverImageList",
+    "name": "Floating Image on Text Hover",
+    "cat": "gallery",
+    "page": "/gallery",
+    "desc": "Editorial index list with a cursor-tracked floating preview and velocity tilt",
+    "tags": [
+      "floating",
+      "image",
+      "on",
+      "text",
+      "hover",
+      "list",
+      "gallery"
+    ]
+  },
+  {
+    "id": "inertiaDragStrip",
+    "name": "Inertia Drag Gallery Strip",
+    "cat": "gallery",
+    "page": "/gallery",
+    "desc": "Drag horizontally with momentum physics and velocity-driven card skew — no GSAP",
+    "tags": [
+      "inertia",
+      "drag",
+      "gallery",
+      "strip"
+    ]
+  },
+  {
+    "id": "photoCardStack",
+    "name": "Stacked Photo Card Deck",
+    "cat": "gallery",
+    "page": "/gallery",
+    "desc": "Click or flick the top photo to cycle through a spring-layered card deck",
+    "tags": [
+      "stacked",
+      "photo",
+      "card",
+      "deck",
+      "stack",
+      "gallery"
+    ]
+  },
+  {
+    "id": "specularCard",
+    "name": "Specular Glare 3D Card",
+    "cat": "gallery",
+    "page": "/gallery",
+    "desc": "Pointer-tracked 3D tilt paired with dynamic specular light sheen and rim glow",
+    "tags": [
+      "specular",
+      "glare",
+      "3d",
+      "card",
+      "gallery"
+    ]
+  },
+  {
+    "id": "imageMagnifier",
+    "name": "Image Zoom Magnifier Loupe",
+    "cat": "gallery",
+    "page": "/gallery",
+    "desc": "Circular optical magnifying glass that tracks the cursor at 2.5× zoom",
+    "tags": [
+      "image",
+      "zoom",
+      "magnifier",
+      "loupe",
+      "gallery"
+    ]
+  },
+  {
+    "id": "progressiveBlurCaption",
+    "name": "Progressive Blur Glass Caption",
+    "cat": "gallery",
+    "page": "/gallery",
+    "desc": "iOS-style frosted glass caption that dissolves smoothly into the photo — pure CSS",
+    "tags": [
+      "progressive",
+      "blur",
+      "glass",
+      "caption",
+      "gallery"
+    ]
+  },
+  {
+    "id": "scrollViewReveal",
+    "name": "CSS Scroll-Driven Image Reveal",
+    "cat": "gallery",
+    "page": "/gallery",
+    "desc": "Native CSS animation-timeline: view() clip &amp; scale reveal — zero JavaScript",
+    "tags": [
+      "css",
+      "scroll",
+      "driven",
+      "image",
+      "reveal",
+      "view",
+      "gallery"
+    ]
+  },
+  {
+    "id": "liquidGlass",
+    "name": "macOS Liquid Glass Card",
+    "cat": "gallery",
+    "page": "/gallery",
+    "desc": "Refractive frosted glass with specular rim highlights that tracks your pointer",
+    "tags": [
+      "macos",
+      "liquid",
+      "glass",
+      "card",
+      "gallery"
+    ]
+  },
+  {
     "id": "zoomHover",
     "name": "Zoom Hover",
     "cat": "gallery",
@@ -993,30 +1136,6 @@ window.EFFECTS_INDEX = [
     ]
   },
   {
-    "id": "duotone",
-    "name": "Duotone Gradient",
-    "cat": "gallery",
-    "page": "/gallery",
-    "desc": "Mix-blend-mode overlay",
-    "tags": [
-      "duotone",
-      "gradient",
-      "gallery"
-    ]
-  },
-  {
-    "id": "centerReveal",
-    "name": "Center Reveal",
-    "cat": "gallery",
-    "page": "/gallery",
-    "desc": "Circular mask expands",
-    "tags": [
-      "center",
-      "reveal",
-      "gallery"
-    ]
-  },
-  {
     "id": "pixelate",
     "name": "Pixelate",
     "cat": "gallery",
@@ -1024,30 +1143,6 @@ window.EFFECTS_INDEX = [
     "desc": "Steps down resolution (CSS filter)",
     "tags": [
       "pixelate",
-      "gallery"
-    ]
-  },
-  {
-    "id": "slideBehind",
-    "name": "Slide Behind",
-    "cat": "gallery",
-    "page": "/gallery",
-    "desc": "Image slides to reveal text behind",
-    "tags": [
-      "slide",
-      "behind",
-      "gallery"
-    ]
-  },
-  {
-    "id": "flashOverlay",
-    "name": "Flash Overlay",
-    "cat": "gallery",
-    "page": "/gallery",
-    "desc": "Bright flash transition",
-    "tags": [
-      "flash",
-      "overlay",
       "gallery"
     ]
   },
@@ -1077,18 +1172,6 @@ window.EFFECTS_INDEX = [
     ]
   },
   {
-    "id": "foldReveal",
-    "name": "Fold Reveal",
-    "cat": "gallery",
-    "page": "/gallery",
-    "desc": "Unfolds from top like paper",
-    "tags": [
-      "fold",
-      "reveal",
-      "gallery"
-    ]
-  },
-  {
     "id": "circleSwap",
     "name": "Circular Swap",
     "cat": "gallery",
@@ -1111,30 +1194,6 @@ window.EFFECTS_INDEX = [
       "directional",
       "overlay",
       "dir",
-      "gallery"
-    ]
-  },
-  {
-    "id": "blockGlitch",
-    "name": "Block Glitch",
-    "cat": "gallery",
-    "page": "/gallery",
-    "desc": "Mosaic reveal/glitch effect",
-    "tags": [
-      "block",
-      "glitch",
-      "gallery"
-    ]
-  },
-  {
-    "id": "halftone",
-    "name": "Halftone Pattern",
-    "cat": "gallery",
-    "page": "/gallery",
-    "desc": "Dot pattern overlay on hover",
-    "tags": [
-      "halftone",
-      "pattern",
       "gallery"
     ]
   },

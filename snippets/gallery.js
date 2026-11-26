@@ -6,6 +6,804 @@
  */
 window.EFFECT_SNIPPETS = {
 
+  // ── N1. Expandable Image Accordion (pure CSS) ─────────
+  imageAccordion: {
+    html: `<div class="img-accordion">
+  <div class="acc-panel">
+    <img src="https://picsum.photos/id/1018/800/600" alt="Mountain ridge">
+    <span class="acc-label">01 / Alps</span>
+  </div>
+  <div class="acc-panel">
+    <img src="https://picsum.photos/id/1015/800/600" alt="Fjord river">
+    <span class="acc-label">02 / Fjord</span>
+  </div>
+  <div class="acc-panel">
+    <img src="https://picsum.photos/id/1016/800/600" alt="Red canyon">
+    <span class="acc-label">03 / Canyon</span>
+  </div>
+  <div class="acc-panel">
+    <img src="https://picsum.photos/id/1039/800/600" alt="Forest mist">
+    <span class="acc-label">04 / Mist</span>
+  </div>
+</div>`,
+    css: `.img-accordion {
+  width: 480px;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  gap: 5px;
+  padding: 6px;
+  background: #09090c;
+  border-radius: 12px;
+}
+
+.acc-panel {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: flex 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.acc-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.65) saturate(0.85);
+  transition: filter 0.5s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.acc-panel:hover { flex: 4.5; }
+.acc-panel:hover img { filter: brightness(1) saturate(1.05); transform: scale(1.04); }
+
+.acc-label {
+  position: absolute;
+  left: 10px; bottom: 10px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(10, 10, 14, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.72rem;
+  color: #f3f3f5;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.acc-panel:hover .acc-label { opacity: 1; transform: translateY(0); }`
+  },
+
+  // ── N2. Shared-Element Image Lightbox (FLIP) ──────────
+  sharedLightbox: {
+    html: `<div class="shared-lightbox" id="sharedLightbox">
+  <div class="slb-grid">
+    <button type="button" class="slb-thumb" data-caption="Pacific Cliffs">
+      <img src="https://picsum.photos/id/1043/800/600" alt="Pacific cliffs">
+    </button>
+    <button type="button" class="slb-thumb" data-caption="Alpine Dusk">
+      <img src="https://picsum.photos/id/1036/800/600" alt="Alpine dusk">
+    </button>
+    <button type="button" class="slb-thumb" data-caption="Coastal Fog">
+      <img src="https://picsum.photos/id/1041/800/600" alt="Coastal fog">
+    </button>
+    <button type="button" class="slb-thumb" data-caption="Desert Light">
+      <img src="https://picsum.photos/id/1044/800/600" alt="Desert light">
+    </button>
+  </div>
+  <div class="slb-stage" aria-hidden="true">
+    <img class="slb-full" src="" alt="">
+    <span class="slb-caption"></span>
+    <button type="button" class="slb-close" aria-label="Close">&times;</button>
+  </div>
+</div>`,
+    css: `.shared-lightbox {
+  position: relative;
+  width: 440px;
+  aspect-ratio: 4 / 3;
+  background: #0b0b0e;
+  padding: 8px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.slb-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 6px;
+  width: 100%; height: 100%;
+}
+
+.slb-thumb {
+  padding: 0; border: 0;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #141418;
+  cursor: zoom-in;
+}
+
+.slb-thumb img {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.slb-thumb:hover img { transform: scale(1.06); }
+
+.slb-stage {
+  position: absolute; inset: 0;
+  background: rgba(8, 8, 11, 0.88);
+  backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 12px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+.slb-stage.is-open { opacity: 1; pointer-events: auto; }
+
+.slb-full {
+  width: 100%; height: 100%;
+  object-fit: cover; border-radius: 8px;
+  transform-origin: top left;
+}
+
+.slb-caption {
+  position: absolute; left: 20px; bottom: 18px;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(10, 10, 14, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.72rem; color: #f3f3f5;
+}
+
+.slb-close {
+  position: absolute; top: 18px; right: 18px;
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(12, 12, 16, 0.75); color: #fff;
+  font-size: 1rem; cursor: pointer;
+}`,
+    js: `var slb = document.getElementById('sharedLightbox');
+var stage = slb.querySelector('.slb-stage');
+var fullImg = slb.querySelector('.slb-full');
+var captionEl = slb.querySelector('.slb-caption');
+var closeBtn = slb.querySelector('.slb-close');
+var activeThumb = null;
+
+function openLightbox(thumb) {
+  activeThumb = thumb;
+  var srcImg = thumb.querySelector('img');
+  var first = srcImg.getBoundingClientRect();
+  fullImg.src = srcImg.src;
+  fullImg.alt = srcImg.alt;
+  captionEl.textContent = thumb.dataset.caption || '';
+
+  stage.classList.add('is-open');
+  stage.setAttribute('aria-hidden', 'false');
+
+  var last = fullImg.getBoundingClientRect();
+  fullImg.style.transition = 'none';
+  fullImg.style.transform = 'translate(' + (first.left - last.left) + 'px,' + (first.top - last.top) + 'px) scale(' + (first.width / last.width) + ',' + (first.height / last.height) + ')';
+  fullImg.getBoundingClientRect();
+
+  fullImg.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)';
+  fullImg.style.transform = 'translate(0, 0) scale(1, 1)';
+}
+
+function closeLightbox() {
+  if (!activeThumb) return;
+  var first = activeThumb.querySelector('img').getBoundingClientRect();
+  var last = fullImg.getBoundingClientRect();
+  fullImg.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
+  fullImg.style.transform = 'translate(' + (first.left - last.left) + 'px,' + (first.top - last.top) + 'px) scale(' + (first.width / last.width) + ',' + (first.height / last.height) + ')';
+  stage.classList.remove('is-open');
+  stage.setAttribute('aria-hidden', 'true');
+  activeThumb = null;
+}
+
+slb.querySelectorAll('.slb-thumb').forEach(function (thumb) {
+  thumb.addEventListener('click', function () { openLightbox(thumb); });
+});
+closeBtn.addEventListener('click', function (e) { e.stopPropagation(); closeLightbox(); });
+stage.addEventListener('click', closeLightbox);`
+  },
+
+  // ── N3. Floating Image on Text Hover ──────────────────
+  hoverImageList: {
+    html: `<div class="hover-img-list" id="hoverImgList">
+  <ul class="hil-rows">
+    <li class="hil-row" data-img="https://picsum.photos/id/1011/600/450">
+      <span class="hil-num">01</span><span class="hil-title">Solitude</span><span class="hil-meta">2026</span>
+    </li>
+    <li class="hil-row" data-img="https://picsum.photos/id/1022/600/450">
+      <span class="hil-num">02</span><span class="hil-title">Monolith</span><span class="hil-meta">2026</span>
+    </li>
+    <li class="hil-row" data-img="https://picsum.photos/id/1035/600/450">
+      <span class="hil-num">03</span><span class="hil-title">Drift</span><span class="hil-meta">2025</span>
+    </li>
+    <li class="hil-row" data-img="https://picsum.photos/id/1040/600/450">
+      <span class="hil-num">04</span><span class="hil-title">Ember</span><span class="hil-meta">2025</span>
+    </li>
+  </ul>
+  <div class="hil-preview"><img src="https://picsum.photos/id/1011/600/450" alt=""></div>
+</div>`,
+    css: `.hover-img-list {
+  position: relative;
+  width: 440px;
+  aspect-ratio: 4 / 3;
+  background: #0e0e12;
+  border-radius: 12px;
+  padding: 0.75rem 1.25rem;
+  display: flex; align-items: center;
+  overflow: hidden;
+}
+
+.hil-rows { list-style: none; margin: 0; padding: 0; width: 100%; z-index: 2; }
+
+.hil-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  padding: 0.7rem 0.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: padding-left 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hil-row:last-child { border-bottom: 0; }
+.hil-row:hover { padding-left: 0.55rem; }
+.hil-num { font-size: 0.7rem; color: #7c7c86; }
+.hil-title { font-size: 1rem; font-weight: 500; color: #b5b5bd; transition: color 0.25s; }
+.hil-row:hover .hil-title { color: #fff; }
+.hil-meta { font-size: 0.7rem; color: #55555f; }
+
+.hil-preview {
+  position: absolute; top: 0; left: 0;
+  width: 140px; aspect-ratio: 4 / 3;
+  border-radius: 8px; overflow: hidden;
+  pointer-events: none; z-index: 3;
+  opacity: 0;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: opacity 0.22s ease;
+}
+.hover-img-list.is-hovering .hil-preview { opacity: 1; }
+.hil-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }`,
+    js: `var hil = document.getElementById('hoverImgList');
+var preview = hil.querySelector('.hil-preview');
+var previewImg = preview.querySelector('img');
+var tx = 0, ty = 0, cx = 0, cy = 0, vx = 0, active = false;
+
+hil.querySelectorAll('.hil-row').forEach(function (row) {
+  row.addEventListener('mouseenter', function () {
+    previewImg.src = row.dataset.img;
+    hil.classList.add('is-hovering');
+    active = true;
+  });
+});
+
+hil.addEventListener('mousemove', function (e) {
+  var rect = hil.getBoundingClientRect();
+  tx = e.clientX - rect.left;
+  ty = e.clientY - rect.top;
+});
+
+hil.addEventListener('mouseleave', function () {
+  hil.classList.remove('is-hovering');
+  active = false;
+});
+
+(function tick() {
+  var dx = tx - cx, dy = ty - cy;
+  cx += dx * 0.16; cy += dy * 0.16;
+  vx = vx * 0.8 + dx * 0.2;
+  var tilt = Math.max(-14, Math.min(14, vx * 0.45));
+  preview.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0) translate(-50%,-50%) rotate(' + tilt + 'deg) scale(' + (active ? 1 : 0.86) + ')';
+  requestAnimationFrame(tick);
+})();`
+  },
+
+  // ── N4. Inertia Drag Gallery Strip ────────────────────
+  inertiaDragStrip: {
+    html: `<div class="inertia-strip" id="inertiaStrip">
+  <div class="is-track">
+    <figure class="is-card"><img src="https://picsum.photos/id/1050/500/600" alt="Coastline"></figure>
+    <figure class="is-card"><img src="https://picsum.photos/id/1051/500/600" alt="Lake reflection"></figure>
+    <figure class="is-card"><img src="https://picsum.photos/id/1055/500/600" alt="Waves"></figure>
+    <figure class="is-card"><img src="https://picsum.photos/id/1056/500/600" alt="Cloudscape"></figure>
+    <figure class="is-card"><img src="https://picsum.photos/id/1067/500/600" alt="City lights"></figure>
+    <figure class="is-card"><img src="https://picsum.photos/id/1076/500/600" alt="Architecture"></figure>
+  </div>
+</div>`,
+    css: `.inertia-strip {
+  width: 460px;
+  aspect-ratio: 4 / 3;
+  background: #0a0a0d;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  display: flex; align-items: center;
+}
+.inertia-strip.is-dragging { cursor: grabbing; }
+
+.is-track { display: flex; gap: 10px; padding: 14px; will-change: transform; }
+
+.is-card {
+  margin: 0;
+  flex: 0 0 140px; height: 210px;
+  border-radius: 8px; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.is-card img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }`,
+    js: `var strip = document.getElementById('inertiaStrip');
+var track = strip.querySelector('.is-track');
+var cards = strip.querySelectorAll('.is-card');
+var isDown = false, startX = 0, x = 0, targetX = 0;
+
+function maxScroll() { return Math.max(0, track.scrollWidth - strip.clientWidth); }
+
+strip.addEventListener('pointerdown', function (e) {
+  isDown = true;
+  startX = e.clientX - targetX;
+  strip.classList.add('is-dragging');
+  strip.setPointerCapture(e.pointerId);
+});
+
+strip.addEventListener('pointermove', function (e) {
+  if (!isDown) return;
+  targetX = Math.max(-maxScroll() - 40, Math.min(40, e.clientX - startX));
+});
+
+function endDrag() {
+  if (!isDown) return;
+  isDown = false;
+  strip.classList.remove('is-dragging');
+  targetX = Math.max(-maxScroll(), Math.min(0, targetX));
+}
+strip.addEventListener('pointerup', endDrag);
+strip.addEventListener('pointercancel', endDrag);
+
+(function tick() {
+  var prev = x;
+  x += (targetX - x) * 0.12;
+  var skew = Math.max(-12, Math.min(12, (x - prev) * 0.42));
+  track.style.transform = 'translate3d(' + x + 'px, 0, 0)';
+  cards.forEach(function (c) { c.style.transform = 'skewX(' + skew + 'deg)'; });
+  requestAnimationFrame(tick);
+})();`
+  },
+
+  // ── N5. Stacked Photo Card Deck ───────────────────────
+  photoCardStack: {
+    html: `<div class="photo-stack" id="photoStack">
+  <div class="ps-deck">
+    <div class="ps-card"><img src="https://picsum.photos/id/1060/600/450" alt="Coffee ritual"></div>
+    <div class="ps-card"><img src="https://picsum.photos/id/1061/600/450" alt="Ocean cliffs"></div>
+    <div class="ps-card"><img src="https://picsum.photos/id/1069/600/450" alt="Jellyfish glow"></div>
+    <div class="ps-card"><img src="https://picsum.photos/id/1074/600/450" alt="Wild cat"></div>
+  </div>
+  <span class="ps-counter">1 / 4 · Click or drag</span>
+</div>`,
+    css: `.photo-stack {
+  position: relative;
+  width: 440px;
+  aspect-ratio: 4 / 3;
+  background: radial-gradient(circle at 50% 45%, #1a1a22, #0a0a0d);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  user-select: none; touch-action: none;
+  overflow: hidden;
+}
+
+.ps-deck { position: relative; width: 68%; height: 70%; }
+
+.ps-card {
+  position: absolute; inset: 0;
+  border-radius: 10px; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+  cursor: grab;
+  transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+}
+.ps-card.is-dragging { transition: none; cursor: grabbing; }
+.ps-card img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+
+.ps-counter {
+  position: absolute; bottom: 12px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.72rem; color: #b5b5bd;
+  background: rgba(10, 10, 14, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 3px 10px; border-radius: 999px;
+}`,
+    js: `var stack = document.getElementById('photoStack');
+var deck = stack.querySelector('.ps-deck');
+var counter = stack.querySelector('.ps-counter');
+var order = Array.from(deck.querySelectorAll('.ps-card'));
+var total = order.length, step = 0, dragging = false, startX = 0, dx = 0;
+
+function layout() {
+  order.forEach(function (card, i) {
+    var rot = i === 0 ? 0 : (i % 2 === 1 ? -4 : 4) * i;
+    card.style.zIndex = String(total - i);
+    card.style.transform = 'translate3d(0,' + (i * 6) + 'px,0) scale(' + (1 - i * 0.055) + ') rotate(' + rot + 'deg)';
+    card.style.opacity = String(1 - i * 0.12);
+  });
+  counter.textContent = ((step % total) + 1) + ' / ' + total + ' · Click or drag';
+}
+
+function cycle(dir) {
+  var top = order[0];
+  top.style.transform = 'translate3d(' + (dir * 260) + 'px,-24px,0) rotate(' + (dir * 18) + 'deg)';
+  top.style.opacity = '0';
+  step++;
+  setTimeout(function () { order.push(order.shift()); layout(); }, 220);
+}
+
+deck.addEventListener('pointerdown', function (e) {
+  dragging = true; startX = e.clientX; dx = 0;
+  order[0].classList.add('is-dragging');
+  deck.setPointerCapture(e.pointerId);
+});
+deck.addEventListener('pointermove', function (e) {
+  if (!dragging) return;
+  dx = e.clientX - startX;
+  order[0].style.transform = 'translate3d(' + dx + 'px,' + (Math.abs(dx) * -0.08) + 'px,0) rotate(' + (dx * 0.08) + 'deg)';
+});
+function release() {
+  if (!dragging) return;
+  dragging = false;
+  order[0].classList.remove('is-dragging');
+  if (Math.abs(dx) < 8) cycle(1);
+  else if (Math.abs(dx) > 55) cycle(dx > 0 ? 1 : -1);
+  else layout();
+}
+deck.addEventListener('pointerup', release);
+deck.addEventListener('pointercancel', release);
+layout();`
+  },
+
+  // ── N6. Specular Glare 3D Card ────────────────────────
+  specularCard: {
+    html: `<div class="specular-wrap" id="specularCard">
+  <div class="specular-card">
+    <img src="https://picsum.photos/id/1025/800/600" alt="Studio portrait">
+    <div class="specular-glare"></div>
+    <div class="specular-rim"></div>
+  </div>
+</div>`,
+    css: `.specular-wrap {
+  width: 400px;
+  aspect-ratio: 4 / 3;
+  perspective: 900px;
+}
+
+.specular-card {
+  position: relative;
+  width: 100%; height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+.specular-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.specular-glare {
+  position: absolute; inset: 0;
+  pointer-events: none; opacity: 0;
+  background: radial-gradient(circle 180px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.08) 45%, transparent 75%);
+  mix-blend-mode: overlay;
+  transition: opacity 0.25s ease;
+}
+
+.specular-rim {
+  position: absolute; inset: 0;
+  border-radius: inherit; pointer-events: none; opacity: 0;
+  padding: 1.5px;
+  background: radial-gradient(circle 150px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.75), transparent 70%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity 0.25s ease;
+}
+
+.specular-wrap:hover .specular-glare,
+.specular-wrap:hover .specular-rim { opacity: 1; }`,
+    js: `var wrap = document.getElementById('specularCard');
+var card = wrap.querySelector('.specular-card');
+var rx = 0, ry = 0, trx = 0, try_ = 0;
+
+wrap.addEventListener('mousemove', function (e) {
+  var rect = card.getBoundingClientRect();
+  var px = (e.clientX - rect.left) / rect.width;
+  var py = (e.clientY - rect.top) / rect.height;
+  trx = (0.5 - py) * 18;
+  try_ = (px - 0.5) * 18;
+  card.style.setProperty('--mx', (px * 100) + '%');
+  card.style.setProperty('--my', (py * 100) + '%');
+});
+
+wrap.addEventListener('mouseleave', function () { trx = 0; try_ = 0; });
+
+(function tick() {
+  rx += (trx - rx) * 0.14;
+  ry += (try_ - ry) * 0.14;
+  card.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+  requestAnimationFrame(tick);
+})();`
+  },
+
+  // ── N7. Image Zoom Magnifier Loupe ────────────────────
+  imageMagnifier: {
+    html: `<div class="magnifier-wrap" id="imageMagnifier">
+  <img src="https://picsum.photos/id/1080/1200/900" alt="Fresh strawberries">
+  <div class="magnifier-loupe" aria-hidden="true"></div>
+</div>`,
+    css: `.magnifier-wrap {
+  position: relative;
+  width: 420px;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: crosshair;
+}
+
+.magnifier-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.magnifier-loupe {
+  position: absolute;
+  width: 116px; height: 116px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), inset 0 0 14px rgba(255, 255, 255, 0.18);
+  background-repeat: no-repeat;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.75);
+  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.magnifier-wrap.is-active .magnifier-loupe {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}`,
+    js: `var wrap = document.getElementById('imageMagnifier');
+var img = wrap.querySelector('img');
+var loupe = wrap.querySelector('.magnifier-loupe');
+var ZOOM = 2.5;
+
+wrap.addEventListener('mouseenter', function () {
+  loupe.style.backgroundImage = 'url("' + img.src + '")';
+  wrap.classList.add('is-active');
+});
+
+wrap.addEventListener('mousemove', function (e) {
+  var rect = wrap.getBoundingClientRect();
+  var x = e.clientX - rect.left;
+  var y = e.clientY - rect.top;
+  loupe.style.left = x + 'px';
+  loupe.style.top = y + 'px';
+  loupe.style.backgroundSize = (rect.width * ZOOM) + 'px ' + (rect.height * ZOOM) + 'px';
+  loupe.style.backgroundPosition = -(x * ZOOM - loupe.offsetWidth / 2) + 'px ' + -(y * ZOOM - loupe.offsetHeight / 2) + 'px';
+});
+
+wrap.addEventListener('mouseleave', function () {
+  wrap.classList.remove('is-active');
+});`
+  },
+
+  // ── N8. Progressive Blur Glass Caption (pure CSS) ─────
+  progressiveBlurCaption: {
+    html: `<div class="prog-blur">
+  <img src="https://picsum.photos/id/1033/800/600" alt="Urban transit">
+  <div class="pb-blur" aria-hidden="true"></div>
+  <div class="pb-caption">
+    <span class="pb-tag">Editorial</span>
+    <h3>Nocturne Station</h3>
+    <p>Layered backdrop-filter with a seamless gradient mask</p>
+  </div>
+</div>`,
+    css: `.prog-blur {
+  position: relative;
+  width: 400px;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  font-family: system-ui, sans-serif;
+}
+
+.prog-blur img {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.prog-blur:hover img { transform: scale(1.05); }
+
+.pb-blur {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 58%;
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  background: linear-gradient(to top, rgba(8, 8, 12, 0.72) 0%, rgba(8, 8, 12, 0.25) 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 46%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0%, #000 46%, transparent 100%);
+  pointer-events: none;
+}
+
+.pb-caption {
+  position: absolute; inset: auto 0 0 0;
+  padding: 1rem 1.15rem;
+  transform: translateY(4px);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.prog-blur:hover .pb-caption { transform: translateY(0); }
+.pb-tag { font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.72); }
+.pb-caption h3 { margin: 0.15rem 0 0; font-size: 1.05rem; color: #fff; }
+.pb-caption p { margin: 0.2rem 0 0; font-size: 0.78rem; color: rgba(255, 255, 255, 0.75); }`
+  },
+
+  // ── N9. CSS Scroll-Driven Image Reveal (pure CSS) ─────
+  scrollViewReveal: {
+    html: `<div class="sv-scroller" data-lenis-prevent tabindex="0" aria-label="Scrollable image gallery">
+  <div class="sv-spacer">Scroll inside &darr;</div>
+  <figure class="sv-item"><img src="https://picsum.photos/id/1019/800/600" alt="Storm clouds"></figure>
+  <figure class="sv-item"><img src="https://picsum.photos/id/1021/800/600" alt="Misty pines"></figure>
+  <figure class="sv-item"><img src="https://picsum.photos/id/1024/800/600" alt="Eagle flight"></figure>
+</div>`,
+    css: `.sv-scroller {
+  width: 400px;
+  height: 300px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px;
+  background: #0a0a0d;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  outline: none;
+}
+
+.sv-spacer {
+  flex: 0 0 42px;
+  display: grid; place-items: center;
+  font-size: 0.75rem; color: #7c7c86;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+}
+
+.sv-item {
+  margin: 0;
+  flex: 0 0 180px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.sv-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+@supports (animation-timeline: view()) {
+  .sv-item {
+    animation: sv-clip-in linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 45%;
+  }
+  .sv-item img {
+    animation: sv-zoom-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 55%;
+  }
+}
+
+@keyframes sv-clip-in {
+  from { opacity: 0.25; clip-path: inset(18% 8% 18% 8% round 16px); transform: translateY(18px); }
+  to   { opacity: 1;    clip-path: inset(0% 0% 0% 0% round 8px);    transform: translateY(0); }
+}
+
+@keyframes sv-zoom-in {
+  from { transform: scale(1.22); }
+  to   { transform: scale(1); }
+}`
+  },
+
+  // ── N10. macOS Liquid Glass Card ──────────────────────
+  liquidGlass: {
+    html: `<div class="liquid-glass-wrap" id="liquidGlass">
+  <img src="https://picsum.photos/id/1047/900/675" alt="Cityscape wallpaper">
+  <svg class="lg-defs" aria-hidden="true">
+    <defs>
+      <filter id="liquidGlassFilter" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.012" numOctaves="2" seed="7" result="noise"/>
+        <feGaussianBlur in="noise" stdDeviation="2" result="softNoise"/>
+        <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+  <div class="lg-lens">
+    <div class="lg-specular"></div>
+    <div class="lg-content">
+      <span class="lg-badge">macOS</span>
+      <span class="lg-title">Liquid Glass</span>
+    </div>
+  </div>
+</div>`,
+    css: `.liquid-glass-wrap {
+  position: relative;
+  width: 420px;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: move;
+  user-select: none;
+  font-family: system-ui, sans-serif;
+}
+
+.liquid-glass-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lg-defs { position: absolute; width: 0; height: 0; pointer-events: none; }
+
+.lg-lens {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 204px; height: 88px;
+  border-radius: 26px;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.08) 52%, rgba(255, 255, 255, 0.16));
+  backdrop-filter: url(#liquidGlassFilter) blur(10px) saturate(185%) brightness(1.08);
+  -webkit-backdrop-filter: blur(14px) saturate(185%) brightness(1.08);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.38),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.72),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.22),
+    inset 1.5px 0 2px rgba(255, 255, 255, 0.32),
+    inset -1.5px 0 2px rgba(170, 210, 255, 0.24);
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+}
+
+.lg-specular {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle 90px at var(--gx, 32%) var(--gy, 22%), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.08) 52%, transparent 78%);
+  mix-blend-mode: overlay;
+}
+
+.lg-content {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+.lg-badge { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.8); }
+.lg-title { font-size: 1rem; font-weight: 600; color: #fff; }`,
+    js: `var wrap = document.getElementById('liquidGlass');
+var lens = wrap.querySelector('.lg-lens');
+var tx = 0.5, ty = 0.5, cx = 0.5, cy = 0.5;
+
+wrap.addEventListener('mousemove', function (e) {
+  var rect = wrap.getBoundingClientRect();
+  tx = Math.max(0.24, Math.min(0.76, (e.clientX - rect.left) / rect.width));
+  ty = Math.max(0.24, Math.min(0.76, (e.clientY - rect.top) / rect.height));
+  lens.style.setProperty('--gx', (((e.clientX - rect.left) / rect.width) * 100) + '%');
+  lens.style.setProperty('--gy', (((e.clientY - rect.top) / rect.height) * 100) + '%');
+});
+
+wrap.addEventListener('mouseleave', function () {
+  tx = 0.5; ty = 0.5;
+  lens.style.setProperty('--gx', '32%');
+  lens.style.setProperty('--gy', '22%');
+});
+
+(function tick() {
+  cx += (tx - cx) * 0.14;
+  cy += (ty - cy) * 0.14;
+  lens.style.left = (cx * 100) + '%';
+  lens.style.top = (cy * 100) + '%';
+  requestAnimationFrame(tick);
+})();`
+  },
+
   // ── 1. Zoom Hover (pure CSS) ──────────────────────────
   zoomHover: {
     html: `<div class="zoom-hover">
@@ -590,73 +1388,7 @@ wrap.addEventListener('mouseleave', function () {
 }`
   },
 
-  // ── 15. Duotone (pure CSS) ────────────────────────────
-  duotone: {
-    html: `<div class="duotone-hover">
-  <img src="https://picsum.photos/id/96/800/600" alt="Tools">
-</div>`,
-    css: `.duotone-hover {
-  width: 400px;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: 12px;
-  /* The tint color that shows through luminosity blending */
-  background: #f00;
-}
 
-.duotone-hover img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  mix-blend-mode: luminosity;
-  filter: contrast(1.2);
-  transition: mix-blend-mode 0.4s, filter 0.4s;
-}
-
-.duotone-hover:hover img {
-  mix-blend-mode: normal;
-  filter: none;
-}`
-  },
-
-  // ── 16. Center Reveal (pure CSS) ──────────────────────
-  centerReveal: {
-    html: `<div class="center-reveal">
-  <img src="https://picsum.photos/id/102/800/600" alt="Raspberries">
-  <div class="center-mask"></div>
-</div>`,
-    css: `.center-reveal {
-  position: relative;
-  width: 400px;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: 12px;
-}
-
-.center-reveal img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* A donut mask: transparent circle in the middle, dark everywhere else.
-   Scaling the whole mask up grows the visible hole. */
-.center-mask {
-  position: absolute;
-  top: 50%; left: 50%;
-  width: 150%; height: 150%;
-  background: radial-gradient(circle, transparent 30%, #0a0a0f 31%);
-  transform: translate(-50%, -50%) scale(1);
-  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: none;
-}
-
-.center-reveal:hover .center-mask {
-  transform: translate(-50%, -50%) scale(3);
-}`
-  },
 
   // ── 17. Pixelate (pure CSS) ───────────────────────────
   pixelate: {
@@ -685,102 +1417,7 @@ wrap.addEventListener('mouseleave', function () {
 }`
   },
 
-  // ── 18. Slide Behind (pure CSS) ───────────────────────
-  slideBehind: {
-    html: `<div class="slide-behind">
-  <div class="img-front">
-    <img src="https://picsum.photos/id/111/800/600" alt="Car">
-  </div>
-  <div class="img-back">
-    <h3>Vintage</h3>
-  </div>
-</div>`,
-    css: `.slide-behind {
-  position: relative;
-  width: 400px;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: 12px;
-  background: #7c5cff;
-}
 
-.img-front {
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 2;
-}
-
-.img-front img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.img-back {
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1;
-}
-
-.img-back h3 {
-  font-family: system-ui, sans-serif;
-  font-size: 2rem;
-  color: #fff;
-  margin: 0;
-}
-
-.slide-behind:hover .img-front {
-  transform: translateX(60px) translateY(-40px) scale(0.8);
-}`
-  },
-
-  // ── 19. Flash Overlay (pure CSS) ──────────────────────
-  flashOverlay: {
-    html: `<div class="flash-overlay">
-  <img src="https://picsum.photos/id/120/800/600" alt="Shoes">
-  <div class="flash"></div>
-</div>`,
-    css: `.flash-overlay {
-  position: relative;
-  width: 400px;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: 12px;
-}
-
-.flash-overlay img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.flash {
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: #fff;
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* Bright flash that immediately fades out */
-.flash-overlay:hover .flash {
-  animation: flash-anim 0.4s forwards;
-}
-
-@keyframes flash-anim {
-  0% { opacity: 0.6; }
-  100% { opacity: 0; }
-}`
-  },
 
   // ── 20. Pan on Hover ──────────────────────────────────
   panHover: {
@@ -844,45 +1481,6 @@ wrap.addEventListener('mouseleave', function () {
 }`
   },
 
-  // ── 22. Fold Reveal (pure CSS) ────────────────────────
-  foldReveal: {
-    html: `<div class="fold-reveal">
-  <img src="https://picsum.photos/id/145/800/600" alt="Fold">
-  <div class="fold-cover"></div>
-</div>`,
-    css: `.fold-reveal {
-  position: relative;
-  width: 400px;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: 12px;
-  perspective: 1000px;
-}
-
-.fold-reveal img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.fold-cover {
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: #0a0a0f;
-  opacity: 0.9;
-  transform-origin: top;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Swings up and away like a sheet of paper */
-.fold-reveal:hover .fold-cover {
-  transform: rotateX(-100deg);
-  opacity: 0;
-}`
-  },
 
   // ── 23. Circular Swap (pure CSS) ──────────────────────
   circleSwap: {
@@ -988,103 +1586,7 @@ overlay.addEventListener('mouseleave', function (e) {
 });`
   },
 
-  // ── 25. Block Glitch (pure CSS) ───────────────────────
-  blockGlitch: {
-    html: `<div class="block-glitch">
-  <img src="https://picsum.photos/id/164/800/600" alt="Block">
-  <div class="glitch-blocks">
-    <div class="g-block"></div>
-    <div class="g-block"></div>
-    <div class="g-block"></div>
-    <div class="g-block"></div>
-  </div>
-</div>`,
-    css: `.block-glitch {
-  position: relative;
-  width: 400px;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: 12px;
-}
 
-.block-glitch img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.glitch-blocks {
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  pointer-events: none;
-}
-
-.g-block {
-  background: #fff;
-  opacity: 0;
-  transition: opacity 0.1s;
-}
-
-.block-glitch:hover .g-block {
-  animation: block-flicker 0.2s infinite steps(2);
-}
-
-/* Stagger each quadrant so the flicker looks chaotic */
-.g-block:nth-child(1) { animation-delay: 0s; }
-.g-block:nth-child(2) { animation-delay: 0.05s; }
-.g-block:nth-child(3) { animation-delay: 0.1s; }
-.g-block:nth-child(4) { animation-delay: 0.15s; }
-
-@keyframes block-flicker {
-  0% { opacity: 0; }
-  50% { opacity: 0.3; }
-  100% { opacity: 0; }
-}`
-  },
-
-  // ── 26. Halftone (pure CSS) ───────────────────────────
-  halftone: {
-    html: `<div class="halftone">
-  <img src="https://picsum.photos/id/177/800/600" alt="Halftone">
-</div>`,
-    css: `.halftone {
-  position: relative;
-  width: 400px;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: 12px;
-}
-
-.halftone img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* A repeating radial gradient produces the dot grid */
-.halftone::after {
-  content: '';
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: radial-gradient(circle, #000 2px, transparent 2.5px);
-  background-size: 8px 8px;
-  opacity: 0;
-  transition: opacity 0.4s;
-  mix-blend-mode: overlay;
-  pointer-events: none;
-}
-
-.halftone:hover::after {
-  opacity: 0.4;
-}`
-  },
 
   // ── 27. Expanding Card (pure CSS) ─────────────────────
   expandCard: {

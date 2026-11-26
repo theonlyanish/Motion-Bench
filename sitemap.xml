@@ -3,7 +3,7 @@
   <url><loc>https://motion-bench.vercel.app/</loc><lastmod>2026-09-26</lastmod><priority>1.0</priority></url>
   <url><loc>https://motion-bench.vercel.app/typography</loc><lastmod>2026-09-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://motion-bench.vercel.app/scroll</loc><lastmod>2026-09-26</lastmod><priority>0.8</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery</loc><lastmod>2026-09-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://motion-bench.vercel.app/cursor</loc><lastmod>2026-09-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://motion-bench.vercel.app/layout</loc><lastmod>2026-09-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://motion-bench.vercel.app/typography/variable</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
@@ -73,39 +73,42 @@
   <url><loc>https://motion-bench.vercel.app/scroll/velocity-skew</loc><lastmod>2026-09-26</lastmod><priority>0.6</priority></url>
   <url><loc>https://motion-bench.vercel.app/scroll/text-fill-scrub</loc><lastmod>2026-09-26</lastmod><priority>0.6</priority></url>
   <url><loc>https://motion-bench.vercel.app/scroll/zoom-through</loc><lastmod>2026-09-26</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/zoom-hover</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/gray-color</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/curtain-reveal</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/caption-slide</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/tilt3d</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/blur-reveal</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/clip-morph</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/glitch-image</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/parallax-scroll</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/magnetic-cursor</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/slice-reveal</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/ink-spread</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/perspective-rotate</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/border-draw</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/duotone</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/center-reveal</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/pixelate</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/slide-behind</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/flash-overlay</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/pan-hover</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/turbulence</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/fold-reveal</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/circle-swap</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/dir-overlay</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/block-glitch</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/halftone</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/expand-card</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/mirror-split</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/video-hover</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/ripple</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/crt-scanlines</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/chroma-split</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://motion-bench.vercel.app/gallery/compare-slider</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/image-accordion</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/shared-lightbox</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/hover-image-list</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/inertia-drag-strip</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/photo-card-stack</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/specular-card</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/image-magnifier</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/progressive-blur-caption</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/scroll-view-reveal</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/liquid-glass</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/zoom-hover</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/gray-color</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/curtain-reveal</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/caption-slide</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/tilt3d</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/blur-reveal</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/clip-morph</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/glitch-image</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/parallax-scroll</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/magnetic-cursor</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/slice-reveal</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/ink-spread</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/perspective-rotate</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/border-draw</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/pixelate</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/pan-hover</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/turbulence</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/circle-swap</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/dir-overlay</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/expand-card</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/mirror-split</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/video-hover</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/ripple</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/crt-scanlines</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/chroma-split</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://motion-bench.vercel.app/gallery/compare-slider</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
   <url><loc>https://motion-bench.vercel.app/cursor/magnetic</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
   <url><loc>https://motion-bench.vercel.app/cursor/blend</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
   <url><loc>https://motion-bench.vercel.app/cursor/mask</loc><lastmod>2026-09-22</lastmod><priority>0.6</priority></url>
