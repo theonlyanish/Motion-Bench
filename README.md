@@ -45,8 +45,8 @@ This is meant to be forked and extended. Adding your own effect is deliberately 
 4. Re-sync the generated bits (pre-rendered code blocks, searchable index, structured data):
 
    ```bash
-   node scripts/build-code-blocks.js
    node scripts/build-effects-index.js
+   node scripts/build-code-blocks.js   # after the index: it reads effect names for link text
    node scripts/build-schema.js
    powershell -ExecutionPolicy Bypass -File tools/og-images.ps1   # Windows; social cards
    node scripts/build-effect-pages.js

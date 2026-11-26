@@ -127,7 +127,10 @@
     var actions = document.createElement('div');
     actions.className = 'code-actions';
     actions.appendChild(toggle);
-    if (snippet.permalink) actions.appendChild(buildPermalink(snippet.permalink));
+    // Prefer the static <a> already in the page HTML (crawlable without JS) and
+    // just move it here; only build one if the page predates the static links.
+    if (snippet.permalinkEl) actions.appendChild(snippet.permalinkEl);
+    else if (snippet.permalink) actions.appendChild(buildPermalink(snippet.permalink));
     panel.appendChild(actions);
     panel.appendChild(view);
 
@@ -147,6 +150,8 @@
       snippet[pres[i].getAttribute('data-lang')] = pres[i].textContent;
     }
     if (source.dataset.permalink) snippet.permalink = source.dataset.permalink;
+    var link = section.querySelector(':scope > a.code-permalink');
+    if (link) snippet.permalinkEl = link;
     source.parentNode.removeChild(source);
     return snippet;
   }

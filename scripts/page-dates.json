@@ -4,7 +4,7 @@
     "date": "2026-11-26"
   },
   "https://motion-bench.vercel.app/cursor": {
-    "hash": "30ecd57fddb5a80e6f8b3b601cd3870dd71729bf",
+    "hash": "e5cf205ec645f1b91753979a678c1c274e5713f0",
     "date": "2026-11-26"
   },
   "https://motion-bench.vercel.app/cursor/arrow": {
@@ -136,7 +136,7 @@
     "date": "2026-11-26"
   },
   "https://motion-bench.vercel.app/gallery": {
-    "hash": "70081ee4a786e280ccee1513c51904f89773e82c",
+    "hash": "dcabb6b99b9554299158c9fa7262633a7a363a66",
     "date": "2026-11-26"
   },
   "https://motion-bench.vercel.app/gallery/blur-reveal": {
@@ -284,8 +284,8 @@
     "date": "2026-11-26"
   },
   "https://motion-bench.vercel.app/layout": {
-    "hash": "c145eba385570540669135074d1c75a83e13e3b4",
-    "date": "2026-09-22"
+    "hash": "0d91baf116b55b86aa0d38d121d353703c66c946",
+    "date": "2026-11-26"
   },
   "https://motion-bench.vercel.app/layout/accordion": {
     "hash": "3c286baaf9743fe77160650476ed46280fb05aad",
@@ -380,8 +380,8 @@
     "date": "2026-09-22"
   },
   "https://motion-bench.vercel.app/scroll": {
-    "hash": "ef925ffa1688107f72df7b6ee319ef95b1485f30",
-    "date": "2026-09-26"
+    "hash": "ad22bc1269d3fa73ed5cbd6bbac662520d78f608",
+    "date": "2026-11-26"
   },
   "https://motion-bench.vercel.app/scroll/blur-sharp": {
     "hash": "151428ebfc7b121068a5e0309ed338d3639c70c9",
@@ -520,8 +520,8 @@
     "date": "2026-09-26"
   },
   "https://motion-bench.vercel.app/typography": {
-    "hash": "c5a9117984be5b1aee02fa33cfc9f7327e8a3aa2",
-    "date": "2026-09-26"
+    "hash": "7b4ae003b201ea2cf712eb5df01870a06f1828df",
+    "date": "2026-11-26"
   },
   "https://motion-bench.vercel.app/typography/blur-distance": {
     "hash": "25014f5a5e708c69a2daf047433f1b5107fc3fc7",
