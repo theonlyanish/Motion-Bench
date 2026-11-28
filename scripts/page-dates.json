@@ -1,139 +1,147 @@
 {
   "https://motion-bench.vercel.app/": {
-    "hash": "dbb9d54daa474d5371816fafe75b488df5ffd632",
-    "date": "2026-11-26"
+    "hash": "7711b962841aae8d206bea8ccb02447e695f1520",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor": {
-    "hash": "e5cf205ec645f1b91753979a678c1c274e5713f0",
-    "date": "2026-11-26"
+    "hash": "b4476e0a02585de44fcc245bd676837d014b6629",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/arrow": {
-    "hash": "3abf3a8a672a303b078e19c800b83533df716892",
-    "date": "2026-11-26"
+    "hash": "ff74f98bc5ad525209a0b71dacc1fb603a05bc8a",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/blend": {
-    "hash": "98310ffc5f2f8c830baa9717272475a0f60d4f27",
-    "date": "2026-11-26"
+    "hash": "d265585be3862f48c229da31b346dd7adca6f4d7",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/comet-trail": {
-    "hash": "e80a382cc0d89d70b8a7b7c8ad9fa409e6b6093f",
-    "date": "2026-11-26"
+    "hash": "703bbf9fa78cd365f11e7b4cdfd32be6567c6d7d",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/compass-field": {
-    "hash": "f5e3b019f3a89b5e8d35be8767654c5e6e95fdf9",
-    "date": "2026-11-26"
+    "hash": "8de38c244c34586c00051c42cceac573f3cf0411",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/crosshair": {
-    "hash": "2a0a35f803b20ba8b38ebf77ae969e856108f59e",
-    "date": "2026-11-26"
+    "hash": "5a1fbbc1d4a3b56e7d1061a8bc87dfdce2ab7e82",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/dot-grid": {
-    "hash": "8b028fe2f261eceb7d7bd0cb2c202465a66250f9",
-    "date": "2026-11-26"
+    "hash": "ecc8a666783e0dcc4a4ec85981df46508fe23f32",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/elastic-line": {
-    "hash": "cf122bced9253c60e1c95b74a343a34c733e0cd1",
-    "date": "2026-11-26"
+    "hash": "ae4fd8ae9b7b62f1a0f6919b2d5bf97ebfbb0756",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/emoji": {
-    "hash": "4c5176c624ce0c264bd9dc318501c37f3a856d5c",
-    "date": "2026-11-26"
+    "hash": "8ff7e23e7b8b639484db5b40e6d67722c4647491",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/eyes-follow": {
-    "hash": "82f690d543b268f8308e28cd0653e61c3e315d41",
-    "date": "2026-11-26"
+    "hash": "0f1fb7e89f760a3767368b2e02d6819eb69d1b4a",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/glitch": {
-    "hash": "03de1f8557a4537cf964ceb633659d9ef27ba127",
-    "date": "2026-11-26"
+    "hash": "61dddb13f4ba3095b4992855437364e73b179552",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/gooey-cursor": {
-    "hash": "61c2d2ce813970fcf4f483e8cfbbebfceefb5c8d",
-    "date": "2026-11-26"
+    "hash": "11617a6917ccebbf3aade6cf4e397505fe411e32",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/img-trail": {
-    "hash": "13dcef9fe864494c99e31a6d4617f67084fb458a",
-    "date": "2026-11-26"
+    "hash": "926cb8422a65c9baae3cdc2ca135b7a073689d1d",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/ink-trail": {
-    "hash": "537cdd5f4f1e30d789b0339a1e37c23f9d67e8ed",
-    "date": "2026-11-26"
+    "hash": "d3df10d243817803f671a2cdaa646ab997af0dc9",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/jelly-cursor": {
-    "hash": "6cf20c407d79680a6b826a916cebd2b104103b66",
-    "date": "2026-11-26"
+    "hash": "ad89d99f8ecd0b1293b79531c9bd6c17a0679cf6",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/label-cursor": {
-    "hash": "256a6774d97c1ed60f187d3613ad2d3f95f9084d",
-    "date": "2026-11-26"
+    "hash": "957985c53778cf2b7fbc047a35b789f136a6ea25",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/magnetic": {
-    "hash": "faf73b36cc09b200fa79eef9f7dedc72289078f0",
-    "date": "2026-11-26"
+    "hash": "176281634c32ace304ee5e93db81dcf58bddc8e6",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/mask": {
-    "hash": "3d0eaa3f1f7c3f09024c8c3f6cf66ad363756a18",
-    "date": "2026-11-26"
+    "hash": "0260805b6959d5a1c27cde7e2d641eefd4099521",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/noise": {
-    "hash": "04047c075538ab81a7aa185bdeb557dbc054bc31",
-    "date": "2026-11-26"
+    "hash": "f899c88d1c544c13ef7a69da70de58bc22da61fc",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/particle-network": {
-    "hash": "3e17e520925dbf5fa5d8928ea499e4c00c52705a",
-    "date": "2026-11-26"
+    "hash": "dcdafb466cd080e2739a468d97275e5354e6b1bc",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/perspective": {
-    "hash": "fecd5769f6b74ed01eabe85f0f9d7769871043f6",
-    "date": "2026-11-26"
+    "hash": "6e2f84f599a3aecca8de08f1abd2d48292984f68",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/pixel-trail": {
-    "hash": "c939a2d7d5aa24af4b19812e7b84ef70e9144960",
-    "date": "2026-11-26"
+    "hash": "fc523a863ddf59db62af83d1121af0cb09b2094b",
+    "date": "2026-11-28"
+  },
+  "https://motion-bench.vercel.app/cursor/precision-snap": {
+    "hash": "d00b5e17511e64bb30ad9e03263fb95f62488563",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/progress": {
-    "hash": "0602fe7b5c037b97de469706120290ff248be301",
-    "date": "2026-11-26"
+    "hash": "8cf135bfb5b28b11033cf81133e73f7f6a3a6f59",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/ripple": {
-    "hash": "8020d03f7e59ce92cc127e973f0c9ca31f2e593e",
-    "date": "2026-11-26"
+    "hash": "341680bda3a38a0ae36adf4093adc3607209980f",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/rope": {
-    "hash": "4746934eb633fe4288c80f066d92f1805b854ced",
-    "date": "2026-11-26"
+    "hash": "b29a940987fbce99181bc7a77696f1c9742c3fa8",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/scale": {
-    "hash": "48172f3d590c21aa026c11c1ce7c7db2a6f42e9e",
-    "date": "2026-11-26"
+    "hash": "7f59272ae1d3857ad28cf249f855a76c4948a501",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/sparks": {
-    "hash": "7810275075c0809aa2d775f7652c9f6689175f37",
-    "date": "2026-11-26"
+    "hash": "be73946402c4a6920eb87dec13ca765077c4a2c3",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/spotlight": {
-    "hash": "34807ce79453014c3954e63724f4ad74cc2222d1",
-    "date": "2026-11-26"
+    "hash": "53bab5880c10deb3be695db2ffc195eb16e76e17",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/sticky": {
-    "hash": "7a0935cc6b1a15f38bc0286ef3bd53cd04b38b24",
-    "date": "2026-11-26"
+    "hash": "e30f9fc2f9f0262123feddb96d243caa0e174ef3",
+    "date": "2026-11-28"
+  },
+  "https://motion-bench.vercel.app/cursor/target-outline": {
+    "hash": "353b4812dbec52abbc7c7627d397e7b811e467da",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/text": {
-    "hash": "5a54cb0b421922262dffab6527ddbd9a64df83e5",
-    "date": "2026-11-26"
+    "hash": "32df5ac382fc77fe6e4b523703460aeb007196eb",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/trail": {
-    "hash": "3a178f4fbfea9d3bd2020e2980309a486e122386",
-    "date": "2026-11-26"
+    "hash": "f807f8e6c91ff74540fc709bbc2fc3cc33669e15",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/video": {
-    "hash": "82163ff26d6067632fe55c1abd7f88467405b909",
-    "date": "2026-11-26"
+    "hash": "717e82b32a523b6b761995b41cf43783c5b94710",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/cursor/zoom": {
-    "hash": "2acc903098b72f503155457cb20284bbd0fb0b60",
-    "date": "2026-11-26"
+    "hash": "a5533412f3f7a9a21cb2d351f372ee22cc6cc932",
+    "date": "2026-11-28"
   },
   "https://motion-bench.vercel.app/gallery": {
     "hash": "dcabb6b99b9554299158c9fa7262633a7a363a66",

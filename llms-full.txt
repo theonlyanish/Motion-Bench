@@ -1,6 +1,6 @@
 # Motion Bench
 
-> A searchable library of 158 copy-paste web animation effects across typography, scroll, gallery, cursor and layout. Every effect is plain HTML, CSS and JavaScript with no dependencies, no build step and no framework, and ships with its own standalone, copyable code. MIT licensed.
+> A searchable library of 160 copy-paste web animation effects across typography, scroll, gallery, cursor and layout. Every effect is plain HTML, CSS and JavaScript with no dependencies, no build step and no framework, and ships with its own standalone, copyable code. MIT licensed.
 
 Each effect has a live demo, a short plain-language description of what it does and how it works, and the complete HTML, CSS and JavaScript needed to reproduce it. Effects are self-contained: copy the three code blocks into any page and they run.
 
@@ -13,7 +13,7 @@ Author: Anish Kapse (https://anishkapse.com/)
 - [Typography Effects](https://motion-bench.vercel.app/typography): 33 effects. Text and letter animations: variable fonts, wave and scramble, magnetic letters, glitch, gooey, neon, marquee.
 - [Scroll Animations](https://motion-bench.vercel.app/scroll): 34 effects. Scroll-triggered and scroll-scrubbed motion: reveals, parallax, pinning, counters, typewriter, letter scrub.
 - [Gallery Effects](https://motion-bench.vercel.app/gallery): 36 effects. Image and gallery hover effects: tilt, masks, zoom, slice and curtain reveals, duotone, halftone, glitch.
-- [Cursor & Pointer Effects](https://motion-bench.vercel.app/cursor): 32 effects. Custom cursors and pointer-driven effects: magnetic buttons, trails, rope, sparks, spotlight, blend modes.
+- [Cursor & Pointer Effects](https://motion-bench.vercel.app/cursor): 34 effects. Custom cursors and pointer-driven effects: magnetic buttons, trails, rope, sparks, spotlight, blend modes.
 - [Reveal & Layout Patterns](https://motion-bench.vercel.app/layout): 23 effects. UI motion patterns: modals, accordions, tabs, carousels, toasts, toggles, skeletons, confetti.
 
 ## Typography Effects (33)
@@ -134,10 +134,17 @@ Category page: https://motion-bench.vercel.app/gallery
 - [Chromatic Aberration](https://motion-bench.vercel.app/gallery/chroma-split): RGB channels split apart on hover
 - [Before / After](https://motion-bench.vercel.app/gallery/compare-slider): Drag to compare (grayscale vs color)
 
-## Cursor & Pointer Effects (32)
+## Cursor & Pointer Effects (34)
 
 Category page: https://motion-bench.vercel.app/cursor
 
+- [Particle Network](https://motion-bench.vercel.app/cursor/particle-network): A drifting field of particles that link to their neighbours, scatter from the cursor and multiply on click. One canvas, no libraries.
+- [Target Outline Cursor](https://motion-bench.vercel.app/cursor/target-outline): A pointer ring morphs into the exact outline of each target, then releases back to the pointer. The targets stay still.
+- [Rope Trail](https://motion-bench.vercel.app/cursor/rope): Elastic rope of segments chases cursor
+- [Compass Field](https://motion-bench.vercel.app/cursor/compass-field): A grid of needles that all swing to point at the cursor, lengthening and brightening as it gets close, like iron filings near a magnet.
+- [Contextual Label Cursor](https://motion-bench.vercel.app/cursor/label-cursor): The cursor grows into a labelled badge such as View, Drag or Play when it enters an element, driven by a data attribute.
+- [Gooey Blob Cursor](https://motion-bench.vercel.app/cursor/gooey-cursor): A chain of blobs follows the pointer and fuses through an SVG goo filter, so the cursor stretches like liquid when you move fast.
+- [Precision Snap Cursor](https://motion-bench.vercel.app/cursor/precision-snap): The cursor locks onto nearby anchor points with a tether to your real pointer. Hold Alt to bypass snapping; click to place a marker.
 - [Magnetic Button](https://motion-bench.vercel.app/cursor/magnetic): Cursor snaps to button center
 - [Blend Mode](https://motion-bench.vercel.app/cursor/blend): Cursor inverts background colors
 - [Mask Reveal](https://motion-bench.vercel.app/cursor/mask): Cursor acts as a window
@@ -159,16 +166,11 @@ Category page: https://motion-bench.vercel.app/cursor
 - [Dot Grid Repel](https://motion-bench.vercel.app/cursor/dot-grid): Grid points flee from cursor
 - [Click Progress](https://motion-bench.vercel.app/cursor/progress): Cursor fills on mouse down
 - [Particle Sparks](https://motion-bench.vercel.app/cursor/sparks): Canvas particles burst from cursor
-- [Rope Trail](https://motion-bench.vercel.app/cursor/rope): Elastic rope of segments chases cursor
-- [Particle Network](https://motion-bench.vercel.app/cursor/particle-network): A drifting field of particles that link to their neighbours, scatter from the cursor and multiply on click. One canvas, no libraries.
-- [Gooey Blob Cursor](https://motion-bench.vercel.app/cursor/gooey-cursor): A chain of blobs follows the pointer and fuses through an SVG goo filter, so the cursor stretches like liquid when you move fast.
 - [Pixel Grid Trail](https://motion-bench.vercel.app/cursor/pixel-trail): Grid cells light up under the pointer and fade out, leaving a blocky pixel trail. Built with a CSS grid and the Web Animations API.
 - [Ink Trail](https://motion-bench.vercel.app/cursor/ink-trail): A brush stroke follows the pointer on canvas, then thins and dries out over a second, like ink soaking into paper.
-- [Contextual Label Cursor](https://motion-bench.vercel.app/cursor/label-cursor): The cursor grows into a labelled badge such as View, Drag or Play when it enters an element, driven by a data attribute.
 - [Jelly Cursor](https://motion-bench.vercel.app/cursor/jelly-cursor): A soft ring that trails the pointer and stretches in the direction of travel, squashing back to a circle when you stop.
 - [Eyes Follow](https://motion-bench.vercel.app/cursor/eyes-follow): A pair of eyes whose pupils track the pointer anywhere on the page, clamped inside the eye so they never escape.
 - [Crosshair Cursor](https://motion-bench.vercel.app/cursor/crosshair): Full-width guide lines lock to the pointer with a live x, y readout that flips sides near the edges.
-- [Compass Field](https://motion-bench.vercel.app/cursor/compass-field): A grid of needles that all swing to point at the cursor, lengthening and brightening as it gets close, like iron filings near a magnet.
 - [Comet Trail](https://motion-bench.vercel.app/cursor/comet-trail): A glowing tapered tail that chases the pointer, white-hot at the head and fading to violet, drawn with additive blending on canvas.
 
 ## Reveal & Layout Patterns (23)

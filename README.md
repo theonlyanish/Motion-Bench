@@ -1,8 +1,8 @@
 # Motion Bench
 
-**158 copy-paste animation effects** for typography, scroll, galleries, cursors, and layout — built with nothing but plain HTML, CSS, and JavaScript. No build step, no framework, no backend. Every effect ships with its own copyable, standalone code.
+**160 copy-paste animation effects** for typography, scroll, galleries, cursors, and layout — built with nothing but plain HTML, CSS, and JavaScript. No build step, no framework, no backend. Every effect ships with its own copyable, standalone code.
 
-**Live:** [motion-bench.vercel.app](https://motion-bench.vercel.app/) — search all 158 effects, or jump straight to a category: [typography](https://motion-bench.vercel.app/typography), [scroll](https://motion-bench.vercel.app/scroll), [gallery](https://motion-bench.vercel.app/gallery), [cursor](https://motion-bench.vercel.app/cursor), [layout](https://motion-bench.vercel.app/layout).
+**Live:** [motion-bench.vercel.app](https://motion-bench.vercel.app/) — search all 160 effects, or jump straight to a category: [typography](https://motion-bench.vercel.app/typography), [scroll](https://motion-bench.vercel.app/scroll), [gallery](https://motion-bench.vercel.app/gallery), [cursor](https://motion-bench.vercel.app/cursor), [layout](https://motion-bench.vercel.app/layout).
 
 Think of it as a private CodePen you can keep on your own machine: search it, steal from it, and make it your own.
 
@@ -28,9 +28,9 @@ The home page is a searchable, filterable index — hit `/` to jump to search, t
 | Category   | Effects | Page            |
 |------------|:-------:|-----------------|
 | Typography |   33    | `typography.html` |
-| Scroll     |   33    | `scroll.html`   |
-| Gallery    |   33    | `gallery.html`  |
-| Cursor     |   22    | `cursor.html`   |
+| Scroll     |   34    | `scroll.html`   |
+| Gallery    |   36    | `gallery.html`  |
+| Cursor     |   34    | `cursor.html`   |
 | Layout     |   23    | `layout.html`   |
 
 Everything from magnetic letters and variable-font waves to scroll-scrubbed reveals, image hover tricks, custom cursors, modals, and carousels. Drag the sliders, move your cursor, poke at things — the whole point is to play.
@@ -64,6 +64,7 @@ typography.html                  Typography effects
 scroll.html                      Scroll effects
 gallery.html                     Gallery effects
 cursor.html                      Cursor effects
+cursor-modern.js                 Target Outline + Precision Snap cursors (loaded after cursor.js)
 layout.html                      Layout effects
 snippets/                        Per-category copyable code snippets (source of truth)
 scripts/build-code-blocks.js     Pre-renders each snippet into its page as hidden, crawlable HTML

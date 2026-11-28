@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Target Outline Cursor — Cursor Effect in CSS &amp; JS | Motion Bench</title>
+  <meta name="description" content="A pointer ring morphs into the exact outline of each target, then releases back to the pointer. The targets stay still. Copy-paste HTML, CSS and JavaScript, no dependencies.">
+  <link rel="canonical" href="https://motion-bench.vercel.app/cursor/target-outline">
+  <meta name="theme-color" content="#0d0d0f">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Motion Bench">
+  <meta property="og:title" content="Target Outline Cursor — Cursor Effect">
+  <meta property="og:description" content="A pointer ring morphs into the exact outline of each target, then releases back to the pointer. The targets stay still.">
+  <meta property="og:url" content="https://motion-bench.vercel.app/cursor/target-outline">
+  <meta property="og:image" content="https://motion-bench.vercel.app/og/cursor-target-outline.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Target Outline Cursor — Cursor Effect">
+  <meta name="twitter:description" content="A pointer ring morphs into the exact outline of each target, then releases back to the pointer. The targets stay still.">
+  <meta name="twitter:image" content="https://motion-bench.vercel.app/og/cursor-target-outline.png">
+  <script type="application/ld+json" id="ld-schema">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://motion-bench.vercel.app/cursor/target-outline#article","headline":"Target Outline Cursor — Cursor effect in HTML, CSS and JavaScript","description":"A pointer ring morphs into the exact outline of each target, then releases back to the pointer. The targets stay still.","url":"https://motion-bench.vercel.app/cursor/target-outline","mainEntityOfPage":"https://motion-bench.vercel.app/cursor/target-outline","about":{"@id":"https://motion-bench.vercel.app/cursor/target-outline"},"dateModified":"2026-11-28","inLanguage":"en","proficiencyLevel":"Beginner","dependencies":"None — plain HTML, CSS and JavaScript","isPartOf":{"@id":"https://motion-bench.vercel.app/#website"},"author":{"@type":"Person","@id":"https://anishkapse.com/#person","name":"Anish Kapse","url":"https://anishkapse.com/"}},{"@type":"SoftwareSourceCode","@id":"https://motion-bench.vercel.app/cursor/target-outline","url":"https://motion-bench.vercel.app/cursor/target-outline","name":"Target Outline Cursor — Cursor effect","description":"A pointer ring morphs into the exact outline of each target, then releases back to the pointer. The targets stay still.","dateModified":"2026-11-28","programmingLanguage":["HTML","CSS","JavaScript"],"codeSampleType":"full","runtimePlatform":"Web browser","license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/theonlyanish/Motion-Bench","isPartOf":{"@id":"https://motion-bench.vercel.app/cursor"},"author":{"@type":"Person","@id":"https://anishkapse.com/#person","name":"Anish Kapse","url":"https://anishkapse.com/"},"keywords":"target, outline, cursor"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Motion Bench","item":"https://motion-bench.vercel.app/"},{"@type":"ListItem","position":2,"name":"Cursor & Pointer Effects","item":"https://motion-bench.vercel.app/cursor"},{"@type":"ListItem","position":3,"name":"Target Outline Cursor","item":"https://motion-bench.vercel.app/cursor/target-outline"}]}]}</script>
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/home.css">
+  <link rel="stylesheet" href="/nav-tooltips.css">
+  <link rel="stylesheet" href="/transitions.css">
+  <link rel="stylesheet" href="/effect.css">
+</head>
+<body class="is-loaded fx-page" data-cat="cursor">
+  <div class="transition-overlay"></div>
+
+  <nav class="nav-bar" aria-label="Site navigation">
+      <a href="/" class="nav-btn" aria-label="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+      </a>
+      <a href="/typography" class="nav-btn" aria-label="Typography">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 7V4h16v3M9 20h6M12 4v16"/>
+        </svg>
+      </a>
+      <a href="/scroll" class="nav-btn" aria-label="Scroll Animations">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+      </a>
+      <a href="/gallery" class="nav-btn" aria-label="Gallery Effects">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+      </a>
+      <a href="/cursor" class="nav-btn" aria-label="Cursor Effects">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/>
+          <path d="M13 13l6 6"/>
+        </svg>
+      </a>
+      <a href="/layout" class="nav-btn" aria-label="Layout Animations">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+          <line x1="3" y1="9" x2="21" y2="9"/>
+          <line x1="9" y1="21" x2="9" y2="9"/>
+        </svg>
+      </a>
+    </nav>
+
+  <main class="fx-single wrap">
+    <nav class="fx-crumbs" aria-label="Breadcrumb">
+      <a href="/">Motion Bench</a><span aria-hidden="true">/</span><a href="/cursor">Cursor &amp; Pointer Effects</a><span aria-hidden="true">/</span><span aria-current="page">Target Outline Cursor</span>
+    </nav>
+
+    <header class="fx-head">
+      <p class="fx-eyebrow">Cursor · 02 of 34</p>
+      <h1>Target Outline Cursor</h1>
+      <p class="fx-lede">A pointer ring morphs into the exact outline of each target, then releases back to the pointer. The targets stay still.</p>
+      <p class="fx-meta">HTML · CSS · JavaScript · No dependencies · MIT</p>
+    </header>
+
+    <section class="fx-demo" aria-label="Live demo">
+      <iframe class="fx-frame" title="Target Outline Cursor live demo" loading="lazy" sandbox="allow-scripts" srcdoc="<!DOCTYPE html><html><head><meta charset=&quot;utf-8&quot;><link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;><link href=&quot;https://fonts.googleapis.com/css2?family=Geist:wght@300..700&amp;family=Roboto+Flex:opsz,slnt,wdth,wght@8..144,-10..0,25..151,100..1000&amp;display=swap&quot; rel=&quot;stylesheet&quot;><style>:root{--bg-dark:#0d0d0f;--bg-panel:#16161a;--border-subtle:rgba(255,255,255,.08);--border-strong:rgba(255,255,255,.15);--text-primary:#f3f3f5;--text-secondary:#b5b5bd;--text-muted:#7c7c86;--accent:#7c5cff;--cat:#a897e6;--radius:12px;--dur:.7s;--ease-out:cubic-bezier(.16,1,.3,1)}*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{background:#0d0d0f;color:#f3f3f5;font-family:Geist,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:2rem;gap:1rem;overflow-x:hidden}img{max-width:100%}</style><style>/* Cursor-only additions: targets never move or rearrange. */
+.mc-area { position:relative; height:260px; overflow:hidden; background:#101115; color:#f2f1f7; font-family:Geist,system-ui,sans-serif; }
+.mc-eyebrow { position:absolute; top:22px; left:12px; right:12px; text-align:center; font-size:9px; font-weight:500; letter-spacing:.12em; color:#9695a6; pointer-events:none; }
+.mc-targets { display:flex; height:100%; gap:22px; align-items:center; justify-content:center; padding:20px; }
+.mc-target { background:#1c1d25; color:#ecebf3; border:1px solid #3c3c4b; font:500 14px system-ui,sans-serif; flex-shrink:0; }
+.mc-pill { border-radius:40px; padding:15px 20px; }
+.mc-pill span { margin-left:12px; }
+.mc-square,.mc-circle { width:52px; height:52px; font-size:25px; }
+.mc-square { border-radius:12px; } .mc-circle { border-radius:50%; }
+.mc-target:focus-visible,.mc-anchor:focus-visible { outline:2px solid #c5b5ff; outline-offset:7px; }
+.mc-status { position:absolute; bottom:20px; left:10px; right:10px; text-align:center; font:11px system-ui,sans-serif; color:#a6a4b8; pointer-events:none; margin:0; }
+.mc-outline-ring { position:absolute; top:0; left:0; width:24px; height:24px; border:1.5px solid #bba7ff; box-sizing:border-box; border-radius:50%; pointer-events:none; opacity:0; transition:transform .18s cubic-bezier(.2,.8,.2,1),width .22s,height .22s,border-radius .22s,opacity .12s,background .15s; }
+.mc-outline-ring.is-target { background:#bba7ff0d; }
+.mc-outline-ring.is-pressed { background:#bba7ff30; }
+.mc-active .mc-outline-ring { opacity:1; }
+.mc-snap { background-color:#101115; background-image:radial-gradient(#ffffff19 1px,transparent 1px); background-size:20px 20px; }
+.mc-anchor { position:absolute; width:12px; height:12px; margin:-6px; padding:0; border:1px solid #8d82a6; background:#101115; border-radius:3px; transform:rotate(45deg); transition:background .15s,border-color .15s,box-shadow .15s; }
+.mc-anchor.is-near { border-color:#d6c8ff; box-shadow:0 0 0 5px #bba7ff12; }
+.mc-anchor.is-selected { background:#bba7ff; border-color:#d6c8ff; }
+.mc-tether { position:absolute; inset:0; pointer-events:none; opacity:0; }
+.mc-tether line { stroke:#bba7ff; stroke-width:1; stroke-dasharray:3 4; }
+.mc-snap-cursor { position:absolute; left:0; top:0; width:26px; height:26px; margin:-13px; border:1px solid #a89cbf; border-radius:50%; pointer-events:none; opacity:0; transition:transform .09s ease-out,border-radius .18s,border-color .18s; }
+.mc-snap-cursor span { position:absolute; width:4px; height:4px; background:#e4dbff; border-radius:50%; left:10px; top:10px; }
+.mc-snap-cursor.is-locked { border-radius:6px; border-color:#d2bfff; }
+.mc-active .mc-snap-cursor,.mc-active .mc-tether { opacity:1; }
+@media (hover:hover) and (pointer:fine) { .mc-enabled,.mc-enabled button { cursor:none; } }
+body:has(.mc-enabled.mc-active) > .custom-cursor,body:has(.mc-enabled.mc-active) > .cursor-follower { visibility:hidden; }
+@media (prefers-reduced-motion:reduce) { .mc-area *, .mc-area *::before { transition:none!important; } }
+@media (max-width:420px) { .mc-targets { gap:16px; } .mc-eyebrow { letter-spacing:.05em; font-size:8px; } }
+</style></head><body><div class=&quot;mc-area mc-outline&quot; id=&quot;targetOutlineArea&quot;>
+  <div class=&quot;mc-eyebrow&quot;>MOVE BETWEEN THE SHAPES</div>
+  <div class=&quot;mc-targets&quot;>
+    <button class=&quot;mc-target mc-pill&quot; type=&quot;button&quot;>Explore <span aria-hidden=&quot;true&quot;>↗</span></button>
+    <button class=&quot;mc-target mc-square&quot; type=&quot;button&quot; aria-label=&quot;Select grid&quot;>▦</button>
+    <button class=&quot;mc-target mc-circle&quot; type=&quot;button&quot; aria-label=&quot;Select favourite&quot;>♡</button>
+  </div>
+  <p class=&quot;mc-status&quot; aria-live=&quot;polite&quot;>One cursor. Every contour.</p>
+  <div class=&quot;mc-outline-ring&quot; aria-hidden=&quot;true&quot;></div>
+</div><script>(function () {
+      const area = document.getElementById('targetOutlineArea');
+      if (!area || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      const ring = area.querySelector('.mc-outline-ring');
+      area.classList.add('mc-enabled');
+      function move(e) {
+        const bounds = area.getBoundingClientRect();
+        const target = e.target.closest('.mc-target');
+        let x = e.clientX - bounds.left - 12, y = e.clientY - bounds.top - 12;
+        let width = 24, height = 24, radius = '50%';
+        if (target) {
+          const box = target.getBoundingClientRect();
+          x = box.left - bounds.left - 5; y = box.top - bounds.top - 5;
+          width = box.width + 10; height = box.height + 10;
+          radius = getComputedStyle(target).borderRadius;
+        }
+        ring.style.transform = `translate(${x}px, ${y}px)`;
+        ring.style.width = width + 'px'; ring.style.height = height + 'px';
+        ring.style.borderRadius = radius;
+        ring.classList.toggle('is-target', !!target);
+        area.classList.add('mc-active');
+      }
+      area.addEventListener('pointermove', move);
+      area.addEventListener('pointerleave', () => area.classList.remove('mc-active'));
+      area.addEventListener('pointerdown', () => ring.classList.add('is-pressed'));
+      window.addEventListener('pointerup', () => ring.classList.remove('is-pressed'));
+      area.addEventListener('click', e => {
+        const target = e.target.closest('.mc-target');
+        if (target) area.querySelector('.mc-status').textContent = (target.getAttribute('aria-label') || target.textContent.trim()) + ' selected';
+      });
+    })();</script></body></html>"></iframe>
+    </section>
+
+    <div class="fx-codes">
+      <section class="fx-code" aria-labelledby="code-html">
+        <div class="fx-code-bar"><h3 id="code-html">HTML</h3><button type="button" class="fx-copy" data-copy="html">Copy</button></div>
+        <pre><code class="language-html">&lt;div class=&quot;mc-area mc-outline&quot; id=&quot;targetOutlineArea&quot;&gt;
+  &lt;div class=&quot;mc-eyebrow&quot;&gt;MOVE BETWEEN THE SHAPES&lt;/div&gt;
+  &lt;div class=&quot;mc-targets&quot;&gt;
+    &lt;button class=&quot;mc-target mc-pill&quot; type=&quot;button&quot;&gt;Explore &lt;span aria-hidden=&quot;true&quot;&gt;↗&lt;/span&gt;&lt;/button&gt;
+    &lt;button class=&quot;mc-target mc-square&quot; type=&quot;button&quot; aria-label=&quot;Select grid&quot;&gt;▦&lt;/button&gt;
+    &lt;button class=&quot;mc-target mc-circle&quot; type=&quot;button&quot; aria-label=&quot;Select favourite&quot;&gt;♡&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;mc-status&quot; aria-live=&quot;polite&quot;&gt;One cursor. Every contour.&lt;/p&gt;
+  &lt;div class=&quot;mc-outline-ring&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </section>
+      <section class="fx-code" aria-labelledby="code-css">
+        <div class="fx-code-bar"><h3 id="code-css">CSS</h3><button type="button" class="fx-copy" data-copy="css">Copy</button></div>
+        <pre><code class="language-css">/* Cursor-only additions: targets never move or rearrange. */
+.mc-area { position:relative; height:260px; overflow:hidden; background:#101115; color:#f2f1f7; font-family:Geist,system-ui,sans-serif; }
+.mc-eyebrow { position:absolute; top:22px; left:12px; right:12px; text-align:center; font-size:9px; font-weight:500; letter-spacing:.12em; color:#9695a6; pointer-events:none; }
+.mc-targets { display:flex; height:100%; gap:22px; align-items:center; justify-content:center; padding:20px; }
+.mc-target { background:#1c1d25; color:#ecebf3; border:1px solid #3c3c4b; font:500 14px system-ui,sans-serif; flex-shrink:0; }
+.mc-pill { border-radius:40px; padding:15px 20px; }
+.mc-pill span { margin-left:12px; }
+.mc-square,.mc-circle { width:52px; height:52px; font-size:25px; }
+.mc-square { border-radius:12px; } .mc-circle { border-radius:50%; }
+.mc-target:focus-visible,.mc-anchor:focus-visible { outline:2px solid #c5b5ff; outline-offset:7px; }
+.mc-status { position:absolute; bottom:20px; left:10px; right:10px; text-align:center; font:11px system-ui,sans-serif; color:#a6a4b8; pointer-events:none; margin:0; }
+.mc-outline-ring { position:absolute; top:0; left:0; width:24px; height:24px; border:1.5px solid #bba7ff; box-sizing:border-box; border-radius:50%; pointer-events:none; opacity:0; transition:transform .18s cubic-bezier(.2,.8,.2,1),width .22s,height .22s,border-radius .22s,opacity .12s,background .15s; }
+.mc-outline-ring.is-target { background:#bba7ff0d; }
+.mc-outline-ring.is-pressed { background:#bba7ff30; }
+.mc-active .mc-outline-ring { opacity:1; }
+.mc-snap { background-color:#101115; background-image:radial-gradient(#ffffff19 1px,transparent 1px); background-size:20px 20px; }
+.mc-anchor { position:absolute; width:12px; height:12px; margin:-6px; padding:0; border:1px solid #8d82a6; background:#101115; border-radius:3px; transform:rotate(45deg); transition:background .15s,border-color .15s,box-shadow .15s; }
+.mc-anchor.is-near { border-color:#d6c8ff; box-shadow:0 0 0 5px #bba7ff12; }
+.mc-anchor.is-selected { background:#bba7ff; border-color:#d6c8ff; }
+.mc-tether { position:absolute; inset:0; pointer-events:none; opacity:0; }
+.mc-tether line { stroke:#bba7ff; stroke-width:1; stroke-dasharray:3 4; }
+.mc-snap-cursor { position:absolute; left:0; top:0; width:26px; height:26px; margin:-13px; border:1px solid #a89cbf; border-radius:50%; pointer-events:none; opacity:0; transition:transform .09s ease-out,border-radius .18s,border-color .18s; }
+.mc-snap-cursor span { position:absolute; width:4px; height:4px; background:#e4dbff; border-radius:50%; left:10px; top:10px; }
+.mc-snap-cursor.is-locked { border-radius:6px; border-color:#d2bfff; }
+.mc-active .mc-snap-cursor,.mc-active .mc-tether { opacity:1; }
+@media (hover:hover) and (pointer:fine) { .mc-enabled,.mc-enabled button { cursor:none; } }
+body:has(.mc-enabled.mc-active) &gt; .custom-cursor,body:has(.mc-enabled.mc-active) &gt; .cursor-follower { visibility:hidden; }
+@media (prefers-reduced-motion:reduce) { .mc-area *, .mc-area *::before { transition:none!important; } }
+@media (max-width:420px) { .mc-targets { gap:16px; } .mc-eyebrow { letter-spacing:.05em; font-size:8px; } }</code></pre>
+      </section>
+      <section class="fx-code" aria-labelledby="code-js">
+        <div class="fx-code-bar"><h3 id="code-js">JavaScript</h3><button type="button" class="fx-copy" data-copy="js">Copy</button></div>
+        <pre><code class="language-js">(function () {
+      const area = document.getElementById('targetOutlineArea');
+      if (!area || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      const ring = area.querySelector('.mc-outline-ring');
+      area.classList.add('mc-enabled');
+      function move(e) {
+        const bounds = area.getBoundingClientRect();
+        const target = e.target.closest('.mc-target');
+        let x = e.clientX - bounds.left - 12, y = e.clientY - bounds.top - 12;
+        let width = 24, height = 24, radius = '50%';
+        if (target) {
+          const box = target.getBoundingClientRect();
+          x = box.left - bounds.left - 5; y = box.top - bounds.top - 5;
+          width = box.width + 10; height = box.height + 10;
+          radius = getComputedStyle(target).borderRadius;
+        }
+        ring.style.transform = `translate(${x}px, ${y}px)`;
+        ring.style.width = width + 'px'; ring.style.height = height + 'px';
+        ring.style.borderRadius = radius;
+        ring.classList.toggle('is-target', !!target);
+        area.classList.add('mc-active');
+      }
+      area.addEventListener('pointermove', move);
+      area.addEventListener('pointerleave', () =&gt; area.classList.remove('mc-active'));
+      area.addEventListener('pointerdown', () =&gt; ring.classList.add('is-pressed'));
+      window.addEventListener('pointerup', () =&gt; ring.classList.remove('is-pressed'));
+      area.addEventListener('click', e =&gt; {
+        const target = e.target.closest('.mc-target');
+        if (target) area.querySelector('.mc-status').textContent = (target.getAttribute('aria-label') || target.textContent.trim()) + ' selected';
+      });
+    })();</code></pre>
+      </section>
+    </div>
+
+    <section class="fx-related" aria-labelledby="related-h">
+      <h2 id="related-h">More cursor effects</h2>
+      <ul>
+        <li><a href="/cursor/rope"><span class="fx-rel-name">Rope Trail</span><span class="fx-rel-desc">Elastic rope of segments chases cursor</span></a></li>
+        <li><a href="/cursor/compass-field"><span class="fx-rel-name">Compass Field</span><span class="fx-rel-desc">A grid of needles that all swing to point at the cursor, lengthening and brightening as it gets close, like iron filings near a magnet.</span></a></li>
+        <li><a href="/cursor/label-cursor"><span class="fx-rel-name">Contextual Label Cursor</span><span class="fx-rel-desc">The cursor grows into a labelled badge such as View, Drag or Play when it enters an element, driven by a data attribute.</span></a></li>
+        <li><a href="/cursor/gooey-cursor"><span class="fx-rel-name">Gooey Blob Cursor</span><span class="fx-rel-desc">A chain of blobs follows the pointer and fuses through an SVG goo filter, so the cursor stretches like liquid when you move fast.</span></a></li>
+      </ul>
+      <a class="fx-all" href="/cursor#targetOutline">Browse all 34 cursor &amp; pointer effects <span aria-hidden="true">&rarr;</span></a>
+    </section>
+  </main>
+
+  <footer class="home-footer">
+    <div class="wrap">
+      <p>Pure HTML · CSS · JavaScript — every effect includes copyable standalone code</p>
+      <p class="home-credit">Motion Bench by <a href="https://anishkapse.com/" target="_blank" rel="noopener noreferrer">Anish Kapse</a> · <a href="https://buymeacoffee.com/anishkapse" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></p>
+    </div>
+  </footer>
+
+  <script src="/a11y.js"></script>
+  <script src="/transitions.js"></script>
+  <script src="/effect.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

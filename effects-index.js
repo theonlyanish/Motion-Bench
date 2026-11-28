@@ -1286,6 +1286,90 @@ window.EFFECTS_INDEX = [
     ]
   },
   {
+    "id": "particleNetwork",
+    "name": "Particle Network",
+    "cat": "cursor",
+    "page": "/cursor",
+    "desc": "A drifting field of particles that link to their neighbours, scatter from the cursor and multiply on click. One canvas, no libraries.",
+    "tags": [
+      "particle",
+      "network",
+      "cursor"
+    ]
+  },
+  {
+    "id": "targetOutline",
+    "name": "Target Outline Cursor",
+    "cat": "cursor",
+    "page": "/cursor",
+    "desc": "A pointer ring morphs into the exact outline of each target, then releases back to the pointer. The targets stay still.",
+    "tags": [
+      "target",
+      "outline",
+      "cursor"
+    ]
+  },
+  {
+    "id": "rope",
+    "name": "Rope Trail",
+    "cat": "cursor",
+    "page": "/cursor",
+    "desc": "Elastic rope of segments chases cursor",
+    "tags": [
+      "rope",
+      "trail",
+      "cursor"
+    ]
+  },
+  {
+    "id": "compassField",
+    "name": "Compass Field",
+    "cat": "cursor",
+    "page": "/cursor",
+    "desc": "A grid of needles that all swing to point at the cursor, lengthening and brightening as it gets close, like iron filings near a magnet.",
+    "tags": [
+      "compass",
+      "field",
+      "cursor"
+    ]
+  },
+  {
+    "id": "labelCursor",
+    "name": "Contextual Label Cursor",
+    "cat": "cursor",
+    "page": "/cursor",
+    "desc": "The cursor grows into a labelled badge such as View, Drag or Play when it enters an element, driven by a data attribute.",
+    "tags": [
+      "contextual",
+      "label",
+      "cursor"
+    ]
+  },
+  {
+    "id": "gooeyCursor",
+    "name": "Gooey Blob Cursor",
+    "cat": "cursor",
+    "page": "/cursor",
+    "desc": "A chain of blobs follows the pointer and fuses through an SVG goo filter, so the cursor stretches like liquid when you move fast.",
+    "tags": [
+      "gooey",
+      "blob",
+      "cursor"
+    ]
+  },
+  {
+    "id": "precisionSnap",
+    "name": "Precision Snap Cursor",
+    "cat": "cursor",
+    "page": "/cursor",
+    "desc": "The cursor locks onto nearby anchor points with a tether to your real pointer. Hold Alt to bypass snapping; click to place a marker.",
+    "tags": [
+      "precision",
+      "snap",
+      "cursor"
+    ]
+  },
+  {
     "id": "magnetic",
     "name": "Magnetic Button",
     "cat": "cursor",
@@ -1533,42 +1617,6 @@ window.EFFECTS_INDEX = [
     ]
   },
   {
-    "id": "rope",
-    "name": "Rope Trail",
-    "cat": "cursor",
-    "page": "/cursor",
-    "desc": "Elastic rope of segments chases cursor",
-    "tags": [
-      "rope",
-      "trail",
-      "cursor"
-    ]
-  },
-  {
-    "id": "particleNetwork",
-    "name": "Particle Network",
-    "cat": "cursor",
-    "page": "/cursor",
-    "desc": "A drifting field of particles that link to their neighbours, scatter from the cursor and multiply on click. One canvas, no libraries.",
-    "tags": [
-      "particle",
-      "network",
-      "cursor"
-    ]
-  },
-  {
-    "id": "gooeyCursor",
-    "name": "Gooey Blob Cursor",
-    "cat": "cursor",
-    "page": "/cursor",
-    "desc": "A chain of blobs follows the pointer and fuses through an SVG goo filter, so the cursor stretches like liquid when you move fast.",
-    "tags": [
-      "gooey",
-      "blob",
-      "cursor"
-    ]
-  },
-  {
     "id": "pixelTrail",
     "name": "Pixel Grid Trail",
     "cat": "cursor",
@@ -1590,18 +1638,6 @@ window.EFFECTS_INDEX = [
     "tags": [
       "ink",
       "trail",
-      "cursor"
-    ]
-  },
-  {
-    "id": "labelCursor",
-    "name": "Contextual Label Cursor",
-    "cat": "cursor",
-    "page": "/cursor",
-    "desc": "The cursor grows into a labelled badge such as View, Drag or Play when it enters an element, driven by a data attribute.",
-    "tags": [
-      "contextual",
-      "label",
       "cursor"
     ]
   },
@@ -1636,18 +1672,6 @@ window.EFFECTS_INDEX = [
     "desc": "Full-width guide lines lock to the pointer with a live x, y readout that flips sides near the edges.",
     "tags": [
       "crosshair",
-      "cursor"
-    ]
-  },
-  {
-    "id": "compassField",
-    "name": "Compass Field",
-    "cat": "cursor",
-    "page": "/cursor",
-    "desc": "A grid of needles that all swing to point at the cursor, lengthening and brightening as it gets close, like iron filings near a magnet.",
-    "tags": [
-      "compass",
-      "field",
       "cursor"
     ]
   },
