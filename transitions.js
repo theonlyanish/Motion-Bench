@@ -8,6 +8,18 @@
 
   var reducedMotion = !!(window.A11Y && window.A11Y.reduced);
 
+  // 0. Nav labels: on the first page of a visit, open the bar for a moment so the
+  // icons introduce themselves, then settle back to icons only. Hover, focus and
+  // touch are handled in CSS (nav-tooltips.css); this is only the introduction.
+  var navBar = document.querySelector('.nav-bar');
+  try {
+    if (navBar && !reducedMotion && !sessionStorage.getItem('mb-nav-intro')) {
+      sessionStorage.setItem('mb-nav-intro', '1');
+      setTimeout(function () { navBar.classList.add('is-open'); }, 500);
+      setTimeout(function () { navBar.classList.remove('is-open'); }, 3200);
+    }
+  } catch (e) { /* storage blocked: skip the intro */ }
+
   // 1. Lenis Smooth Scroll — skip entirely under reduced motion (native scroll)
   if (typeof Lenis !== 'undefined' && !reducedMotion) {
     const lenis = new Lenis({

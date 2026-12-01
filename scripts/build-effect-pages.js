@@ -96,7 +96,13 @@ function escAttr(s) {
 }
 
 const NAV = fs.readFileSync(path.join(root, 'index.html'), 'utf8').match(/<nav class="nav-bar"[\s\S]*?<\/nav>/)[0]
-  .replace(' is-active', '').replace(' aria-current="page"', '');
+  .replace(/\r\n/g, '\n').replace(' is-active', '').replace(' aria-current="page"', '');
+
+// On an effect page, highlight the category it belongs to.
+function navFor(cat) {
+  const link = '<a href="/' + cat.page + '" class="nav-btn"';
+  return NAV.replace(link, '<a href="/' + cat.page + '" class="nav-btn is-active" aria-current="true"');
+}
 
 function demoDoc(snippet) {
   return '<!DOCTYPE html><html><head><meta charset="utf-8">' +
@@ -222,7 +228,7 @@ function page(e, cat, snippet, siblings) {
     '  <link rel="stylesheet" href="/effect.css">\n' +
     '</head>\n<body class="is-loaded fx-page" data-cat="' + e.cat + '">\n' +
     '  <div class="transition-overlay"></div>\n\n' +
-    NAV.replace(/\n/g, '\n').replace(/^/gm, '  ').trimStart().replace(/^/, '  ') + '\n\n' +
+    '  ' + navFor(cat) + '\n\n' +
     '  <main class="fx-single wrap">\n' +
     '    <nav class="fx-crumbs" aria-label="Breadcrumb">\n' +
     '      <a href="/">Motion Bench</a><span aria-hidden="true">/</span>' +
