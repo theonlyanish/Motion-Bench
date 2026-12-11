@@ -120,6 +120,21 @@
   color: #c9c9d9;
   white-space: pre;
 }
+/* Quiet, theme-matched scrollbars — otherwise Windows/Chrome paints a bright
+   native bar with arrow buttons that clashes with the dark code panel. */
+.fx-code pre {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+.fx-code pre::-webkit-scrollbar { width: 8px; height: 8px; }
+.fx-code pre::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+}
+.fx-code pre::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.24); }
+.fx-code pre::-webkit-scrollbar-track { background: transparent; }
+.fx-code pre::-webkit-scrollbar-corner { background: transparent; }
+.fx-code pre::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
 
 /* Related */
 .fx-related h2 {
